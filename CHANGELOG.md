@@ -4,7 +4,7 @@ All notable changes are documented here. Format loosely follows [Keep a Changelo
 
 ## [Unreleased]
 
-## [3.3.5-sieener.3]
+## [3.3.5-sieener.3] — 2026-12-17
 
 ### Changed
 
