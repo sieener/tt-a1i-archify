@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "archify",
   "displayName": "Archify (sieener)",
-  "version": "3.3.5-sieener.1",
+  "version": "3.3.5-sieener.2",
   "description": "Explorable diagrams traced from a repository's code, code analysis, guided stories, explainers and PR diagrams.",
   "author": {
     "name": "tt-a1i",

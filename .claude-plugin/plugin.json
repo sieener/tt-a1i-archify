@@ -1,6 +1,6 @@
 {
   "name": "archify",
-  "version": "3.3.5-sieener.1",
+  "version": "3.3.5-sieener.2",
   "description": "Explorable diagrams traced from a repository's code (architecture, workflow, sequence, data-flow, ERD, class and more), code analysis, guided stories and explainers, plus PR diagrams.",
   "author": {
     "name": "tt-a1i",

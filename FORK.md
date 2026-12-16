@@ -4,7 +4,7 @@ Fork of [tt-a1i/archify](https://github.com/tt-a1i/archify), a plugin for Claude
 Antigravity. Licensed Apache-2.0 as upstream; files below were modified (Apache-2.0 §4b).
 
 - **Upstream base:** tag `v3.3.5`, commit `9045d28304f325409b5170198633bb653fc203b9`.
-- **Version scheme:** `<upstream version>-sieener.<N>`, now `3.3.5-sieener.1`. Tags: `v<version>` and the plugin
+- **Version scheme:** `<upstream version>-sieener.<N>`, now `3.3.5-sieener.2`. Tags: `v<version>` and the plugin
   tag `archify--v<version>`.
 - **Branch:** `fork/sieener`.
 
@@ -32,12 +32,18 @@ Antigravity. Licensed Apache-2.0 as upstream; files below were modified (Apache-
    `viewer-capabilities.md`, with pointers left.
 6. **Description.** `skills/archify/SKILL.md` frontmatter `description` rewritten shorter; sends a diagram drawn
    from a description to the `diagram-design` skill.
-7. **Manifests.** Root `package.json` is `archify` `3.3.5-sieener.1` with a `files` list; added
+7. **Manifests.** Root `package.json` is `archify` at the fork version with a `files` list; added
    `.claude-plugin/plugin.json` and `marketplace.json`, `.codex-plugin/plugin.json`,
    `.antigravity-plugin/plugin.json`. CI install filter `archify-repository` became `"{.}"` (`.github/workflows/ci.yml`,
    `test/ci-scope.test.mjs`) because the root package was renamed.
 8. **Docs.** This file; fork note and support table at the top of `README_EN.md` (mode and update-check paragraphs
    edited); a line in `NOTICE`.
+
+9. **Installer security check.** The ai-dotfiles installer blocks a plugin holding an invisible character
+   (zero-width, bidirectional, U+2060–2064, BOM). `skills/archify/modules/code-analysis/vendor/deps.cjs` had 16 inside
+   string literals (an HTML-entity table); each is written as its `\uXXXX` escape, the same string. Re-run after
+   regenerating the vendor bundle. `package.json` `files` leaves out `skills/archify/modules/code-analysis/test/`,
+   whose BOM fixtures also trip the check.
 
 ## Not done
 
