@@ -4,7 +4,7 @@ Fork of [tt-a1i/archify](https://github.com/tt-a1i/archify), a plugin for Claude
 Antigravity. Licensed Apache-2.0 as upstream; files below were modified (Apache-2.0 §4b).
 
 - **Upstream base:** tag `v3.3.5`, commit `9045d28304f325409b5170198633bb653fc203b9`.
-- **Version scheme:** `<upstream version>-sieener.<N>`, now `3.3.5-sieener.2`. Tags: `v<version>` and the plugin
+- **Version scheme:** `<upstream version>-sieener.<N>`, now `3.3.5-sieener.3`. Tags: `v<version>` and the plugin
   tag `tt-a1i-archify--v<version>`.
 - **Branch:** `fork/sieener`.
 

@@ -1,6 +1,6 @@
 {
   "name": "tt-a1i-archify",
-  "version": "3.3.5-sieener.2",
+  "version": "3.3.5-sieener.3",
   "description": "Archify skills (archify, archify-pr) for Claude Code, Codex, Pi and Antigravity: explorable diagrams traced from a repository's code.",
   "license": "Apache-2.0",
   "author": "tt-a1i",
