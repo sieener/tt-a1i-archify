@@ -297,7 +297,7 @@ test('documentation workflow installs parser dependencies and runs the affected 
   assert.match(steps[install].if, /scope == 'docs'/);
   assert.match(steps[install].if, /'readme'/);
   assert.match(steps[install].if, /'changelog'/);
-  assert.match(steps[install].run, /^pnpm --filter archify-repository install --frozen-lockfile\b/);
+  assert.match(steps[install].run, /^pnpm --filter "\{\.\}" install --frozen-lockfile\b/);
   assert.equal(steps[check].if, "steps.classify.outputs.scope == 'docs'");
   assert.equal(steps[check].run, 'node scripts/run-affected-tests.mjs');
   assert.equal(steps[check].env.CI_TEST_OWNERS, '${{ steps.classify.outputs.owners }}');

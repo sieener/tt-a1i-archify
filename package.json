@@ -1,10 +1,30 @@
 {
-  "name": "archify-repository",
-  "private": true,
+  "name": "archify",
+  "version": "3.3.5-sieener.1",
+  "description": "Archify skills (archify, archify-pr) for Claude Code, Codex, Pi and Antigravity: explorable diagrams traced from a repository's code.",
+  "license": "Apache-2.0",
+  "author": "tt-a1i",
+  "homepage": "https://github.com/sieener/archify",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sieener/archify.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=18"
   },
+  "files": [
+    "skills/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".antigravity-plugin/",
+    "LICENSE",
+    "LICENSE-MIT",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "README_EN.md",
+    "FORK.md"
+  ],
   "scripts": {
     "test": "pnpm run test:core",
     "test:changed": "node scripts/run-affected-tests.mjs --local",
