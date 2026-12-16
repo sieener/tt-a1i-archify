@@ -1,13 +1,13 @@
 {
-  "name": "archify",
+  "name": "tt-a1i-archify",
   "version": "3.3.5-sieener.2",
   "description": "Explorable diagrams traced from a repository's code, code analysis, guided stories, explainers and PR diagrams.",
   "author": {
     "name": "tt-a1i",
     "url": "https://github.com/tt-a1i"
   },
-  "homepage": "https://github.com/sieener/archify",
-  "repository": "https://github.com/sieener/archify",
+  "homepage": "https://github.com/sieener/tt-a1i-archify",
+  "repository": "https://github.com/sieener/tt-a1i-archify",
   "license": "Apache-2.0",
   "skills": "./skills/"
 }

@@ -1,13 +1,13 @@
 {
-  "name": "archify",
+  "name": "tt-a1i-archify",
   "version": "3.3.5-sieener.2",
   "description": "Archify skills (archify, archify-pr) for Claude Code, Codex, Pi and Antigravity: explorable diagrams traced from a repository's code.",
   "license": "Apache-2.0",
   "author": "tt-a1i",
-  "homepage": "https://github.com/sieener/archify",
+  "homepage": "https://github.com/sieener/tt-a1i-archify",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sieener/archify.git"
+    "url": "git+https://github.com/sieener/tt-a1i-archify.git"
   },
   "type": "module",
   "engines": {

@@ -25,5 +25,5 @@ permission.
 These software licenses cover Archify's embedded runtime and templates, not
 ownership of a user's authored content, business data, or source repository.
 
-This fork (sieener/archify) modifies the upstream files at tag v3.3.5; the
+This fork (sieener/tt-a1i-archify) modifies the upstream files at tag v3.3.5; the
 modifications are listed in FORK.md.

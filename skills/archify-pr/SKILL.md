@@ -9,7 +9,7 @@ metadata:
 
 # Archify PR
 
-> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together as the sieener fork plugin; see https://github.com/sieener/archify (README_EN.md).
+> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together as the sieener fork plugin; see https://github.com/sieener/tt-a1i-archify (README_EN.md).
 
 Turn a branch change or pull request into diagrams that show what changed, where it propagates, and with what neighbours. Read the code as the authority; report evidence, never a risk verdict.
 
