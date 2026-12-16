@@ -1,3 +1,14 @@
+> **sieener fork** of [tt-a1i/archify](https://github.com/tt-a1i/archify) at v3.3.5, packaged as a plugin for Claude Code, Codex, Pi and Antigravity. The skills moved to `skills/`; explainer and PR modes default to `on-demand`, agents never write your rules files, the update check is opt-in, and `archify`'s `SKILL.md` fits Antigravity's 24,000-byte limit. Every local edit is listed in [FORK.md](FORK.md). The install steps below are upstream's.
+>
+> | Feature | Claude Code | Codex | Pi | Antigravity |
+> |---|---|---|---|---|
+> | Skills (`archify`, `archify-pr`) | plugin | plugin | package, loaded from `skills/` | native manifest |
+> | Commands on PATH (`bin/`) | not provided: the skills run `node <skill>/bin/archify.mjs` | not provided | not provided | not provided |
+> | Hooks | none shipped | none shipped | none shipped | none shipped |
+> | MCP servers | none shipped | none shipped | none shipped | none shipped |
+>
+> The skills need Node 18 or later and no `node_modules`. The ai-dotfiles installer links skills only, so nothing puts `bin/` on PATH in any CLI.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/archify-lockup-dark.svg" />
@@ -98,9 +109,9 @@ Use Archify to answer as one page: our API's P99 went from 80 ms to 600 ms
 while the mean barely moved. What is the likely cause, and how should we investigate?
 ```
 
-The default `offer` mode answers in chat first and may suggest an Explainer once per conversation for a complex flow, a diagnosis, a comparison or a report. Ask for an Explainer or a page to create it directly.
+In this fork the default `on-demand` mode makes a page only when you ask for an Explainer or a page, and never offers one. The `offer` mode answers in chat first and may suggest an Explainer once per conversation for a complex flow, a diagnosis, a comparison or a report.
 
-To change the default, tell your agent or add a line to its global rules file (such as `~/.codex/AGENTS.md` or `~/.claude/CLAUDE.md`). Use `[archify explainer: on-demand]` to silence offers, `[archify explainer: proactive]` to make pages automatically for eligible complex answers, or `[archify explainer: always-on]` to add a compact page to each eligible reply that reaches a conclusion. Remove the line to restore `offer`.
+To change the default, add one line to your own global rules (your dotfiles' rules file); your agent will tell you the line but never writes it. Use `[archify explainer: offer]` to be offered a page, `[archify explainer: proactive]` to make pages automatically for eligible complex answers, or `[archify explainer: always-on]` to add a compact page to each eligible reply that reaches a conclusion. `[archify explainer: on-demand]` restores the default. Remove the line to restore `on-demand`.
 
 Live examples: [First HTTPS visit](https://archify.si/cases/explainer/tls-first-visit.html) · [P99 latency (Chinese)](https://archify.si/cases/explainer/p99-tail-latency.html) · [How Archify finalize keeps the last good file, read from this repository (Chinese)](https://archify.si/cases/explainer/finalize-delivery.html) · [First rental checklist (Chinese)](https://archify.si/cases/explainer/first-rental.html)
 
@@ -278,7 +289,7 @@ Or, only if you want all five agents:
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent cursor --agent codex --agent claude-code --agent opencode --agent github-copilot --global --copy --yes
 ```
 
-The default install includes the `archify-pr` companion. It stays silent for docs, lockfiles, formatting and other small changes and offers a diagram only for material diffs while you prepare a PR. Add `[archify pr: on-demand]` to your agent's global rules file to disable those offers. To keep only `/archify`, remove the companion with `npx -y skills@latest remove archify-pr --agent cursor --global --yes` (omit `--global` for a project-only install). If you already have only `/archify`, add the companion with `npx -y skills@latest add https://archify.si --skill archify-pr --agent cursor --global --copy --yes`.
+The default install includes the `archify-pr` companion. In this fork it is `on-demand` by default: it acts only when you ask. Add `[archify pr: ask]` to your own global rules to be offered a diagram for material diffs (docs, lockfiles, formatting and other small changes stay silent); your agent tells you the line and never writes it. To keep only `/archify`, remove the companion with `npx -y skills@latest remove archify-pr --agent cursor --global --yes` (omit `--global` for a project-only install). If you already have only `/archify`, add the companion with `npx -y skills@latest add https://archify.si --skill archify-pr --agent cursor --global --copy --yes`.
 
 <details>
 <summary>More installation options and update-check details</summary>
@@ -303,7 +314,7 @@ Archify may GET the fixed stable manifest solely to show an optional reminder; i
 - **See what changed:** [Release notes](https://github.com/tt-a1i/archify/releases).
 - **Use a feed reader:** [Subscribe to the release feed](https://github.com/tt-a1i/archify/releases.atom).
 
-Installations with the update checker also check for newer stable releases during diagram delivery and can show a reminder. Older installations without the checker need a manual update to gain this feature. You choose whether and when to upgrade; Archify never installs updates automatically.
+In this fork the update checker is off by default; set `ARCHIFY_UPDATE_CHECK_ENABLED=1` to let it check upstream releases during diagram delivery and show a reminder. Older installations without the checker need a manual update to gain this feature. You choose whether and when to upgrade; Archify never installs updates automatically.
 
 ### 2. Start from a description — no repository required
 
