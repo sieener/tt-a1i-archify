@@ -235,7 +235,7 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
     assert.equal(receipt.ok, false);
     assert.equal(receipt.command, 'archify-pr');
     assert.equal(receipt.diagnostics[0].code, 'archify-pr/core-skill-missing');
-    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /follow the install steps in https:\/\/github\.com\/sieener\/archify/);
+    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /follow the install steps in https:\/\/github\.com\/sieener\/tt-a1i-archify/);
     assert.deepEqual(installedNames(cwd), ['archify-pr']);
     const text = runWrapper(cwd, 'archify-pr', ['doctor']);
     assert.notEqual(text.status, 0);

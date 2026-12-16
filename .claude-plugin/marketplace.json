@@ -1,5 +1,5 @@
 {
-  "name": "sieener-archify",
+  "name": "sieener-tt-a1i-archify",
   "owner": {
     "name": "tt-a1i",
     "url": "https://github.com/tt-a1i"
@@ -7,7 +7,7 @@
   "description": "Archify diagram skills as an installable Claude Code plugin (sieener fork).",
   "plugins": [
     {
-      "name": "archify",
+      "name": "tt-a1i-archify",
       "source": "./",
       "description": "Explorable diagrams traced from a repository's code, code analysis, guided stories, explainers and PR diagrams.",
       "category": "documentation",

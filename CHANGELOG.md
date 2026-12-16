@@ -4,6 +4,12 @@ All notable changes are documented here. Format loosely follows [Keep a Changelo
 
 ## [Unreleased]
 
+## [3.3.5-sieener.3] — 2026-12-17
+
+### Changed
+
+- The plugin is now `tt-a1i-archify`, author first, and its repo is `sieener/tt-a1i-archify`. No skill changed.
+
 ## [3.3.5] — 2026-12-06
 
 ### Fixed
