@@ -1,6 +1,6 @@
 ---
 name: archify
-description: "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships. Investigate repository architecture, coupling and refactoring scope with Code Analysis. Add guided stories and video to native diagrams. For page or explainer requests (做成一页, 用页面讲), turn the answer into a one-page Explainer with the conclusion first, structured panels, native diagrams and charts. Pages are made on request only. Not for dashboards."
+description: "Draw diagrams traced from a repository's code as explorable standalone HTML: architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline and waterfall, from requirements, Mermaid or source evidence. Use when visualizing a codebase, API calls, pipelines or schemas, or investigating a repository's architecture, coupling and refactoring scope with Code Analysis. Add guided stories and video to native diagrams. Make a one-page Explainer (做成一页, 用页面讲) on request only. A diagram or chart drawn from a description for docs or decks goes to the `diagram-design` skill. Not for dashboards."
 license: Apache-2.0
 metadata:
   version: "3.3"
