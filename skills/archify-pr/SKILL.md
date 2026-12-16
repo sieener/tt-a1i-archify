@@ -9,7 +9,7 @@ metadata:
 
 # Archify PR
 
-> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together with `npx -y skills add tt-a1i/archify`.
+> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together as the sieener fork plugin; see https://github.com/sieener/archify (README_EN.md).
 
 Turn a branch change or pull request into diagrams that show what changed, where it propagates, and with what neighbours. Read the code as the authority; report evidence, never a risk verdict.
 
@@ -89,7 +89,7 @@ When the user agrees, or asks explicitly, read [PR workflow](references/pr-workf
 
 ## Missing core Skill
 
-If the wrapper exits with `archify-pr/core-skill-missing`, the core `archify` Skill is not installed or `ARCHIFY_BIN` is wrong. Report the diagnostic and the install command it suggests to the user. Never run `npx skills add`, install, update or uninstall the core Skill yourself unless the user explicitly asks.
+If the wrapper exits with `archify-pr/core-skill-missing`, the core `archify` Skill is not installed or `ARCHIFY_BIN` is wrong. Report the diagnostic and the install command it suggests to the user. Never install, update or uninstall the core Skill yourself unless the user explicitly asks.
 
 ## Evidence rules
 

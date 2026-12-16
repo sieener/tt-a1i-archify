@@ -32,7 +32,7 @@ For a native diagram of a real codebase, read [Repository authoring](references/
 
 When the user supplies a frozen candidate, run `finalize` first as one CLI invocation. Its passing receipt completes the automated gates; follow any visual review recommendation under Delivery before claiming visual quality. For repair, follow step 5.
 
-`finalize` includes a bounded update check in its delivery receipt; see Update awareness.
+`finalize` includes an opt-in, bounded update check in its delivery receipt; see Update awareness.
 
 ## Native diagram authoring
 
@@ -55,7 +55,7 @@ Use this path for ordinary generation. Read branch references only when their st
 
 ## Update awareness
 
-`finalize` and standalone `deliver` include `update` in their receipts. Do not run a separate check for the same delivery. If `update.noticeRequired` is true, read `references/update-awareness.md` and keep one compact update notice in your final response to the user, even after a quality gate fails. For a task with several diagrams, mention the update once in the final response. Snooze or ignore a reminder only when the user explicitly asks; never install or update on your own initiative.
+The update check is off by default in this fork: it runs only when `ARCHIFY_UPDATE_CHECK_ENABLED=1` is set, and `ARCHIFY_UPDATE_CHECK_DISABLED=1` still wins. Without the opt-in no request is made and no notice appears. `finalize` and standalone `deliver` include `update` in their receipts. Do not run a separate check for the same delivery. If `update.noticeRequired` is true, read `references/update-awareness.md` and keep one compact update notice in your final response to the user, even after a quality gate fails. For a task with several diagrams, mention the update once in the final response. Snooze or ignore a reminder only when the user explicitly asks; never install or update on your own initiative.
 
 Before the first candidate, use the authoring references and relevant repository source, not Archify implementation or tests. Inspect Archify implementation if diagnostics remain unactionable after focused repairs.
 

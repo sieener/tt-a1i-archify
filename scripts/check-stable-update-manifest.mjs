@@ -94,7 +94,7 @@ if (taggerTime && manifest?.publishedAt !== taggerTime) {
 
 let treeSha = null;
 try {
-  treeSha = execFileSync('git', ['-C', repoRoot, 'rev-parse', `${sourceRef}:archify`], {
+  treeSha = execFileSync('git', ['-C', repoRoot, 'rev-parse', `${sourceRef}:skills/archify`], {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
@@ -102,7 +102,7 @@ try {
   fail(`could not resolve the release Skill tree at ${sourceRef}.`);
 }
 if (treeSha && manifest?.source?.treeSha !== treeSha) {
-  fail(`stable update manifest treeSha ${manifest?.source?.treeSha || '(missing)'} does not match ${sourceRef}:archify ${treeSha}.`);
+  fail(`stable update manifest treeSha ${manifest?.source?.treeSha || '(missing)'} does not match ${sourceRef}:skills/archify ${treeSha}.`);
 }
 
 let archiveSha = null;

@@ -61,7 +61,7 @@ test('stable release gate binds manifest tag, tree, and final archive digest', (
       'tag', '-a', 'v3.0.0', '-m', 'stable v3.0.0',
     ]).status, 0);
     const publishedAt = annotatedTaggerTime(fixture, 'v3.0.0');
-    const tree = git(fixture, ['rev-parse', 'HEAD:archify']);
+    const tree = git(fixture, ['rev-parse', 'HEAD:skills/archify']);
     assert.equal(tree.status, 0, tree.stderr);
     const treeSha = tree.stdout.trim();
     const archive = path.join(fixture, 'archify.zip');
@@ -153,7 +153,7 @@ test('stable release gate binds manifest tag, tree, and final archive digest', (
     });
     const treeMismatch = runCheck(fixture, archive);
     assert.notEqual(treeMismatch.status, 0);
-    assert.match(treeMismatch.stderr, /treeSha .* does not match HEAD:skills/archify/);
+    assert.match(treeMismatch.stderr, /treeSha .* does not match HEAD:skills\/archify/);
 
     writeJson(manifestPath, manifest);
     assert.equal(git(fixture, ['tag', '-d', 'v3.0.0']).status, 0);

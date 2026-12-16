@@ -15,6 +15,8 @@ import {
 } from '../skills/archify/scripts/check-update.mjs';
 import { DEFAULT_MANIFEST_URL, compareSemver, parseSemver } from '../skills/archify/scripts/update-contract.mjs';
 
+process.env.ARCHIFY_UPDATE_CHECK_ENABLED = '1'; // the check is opt-in in this fork
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const checkerPath = path.join(skillRoot, 'scripts', 'check-update.mjs');
@@ -3058,6 +3060,7 @@ test('notifier source has no process execution or remote-origin override surface
     .sort();
   assert.deepEqual(environmentReads, [
     'ARCHIFY_UPDATE_CHECK_DISABLED',
+    'ARCHIFY_UPDATE_CHECK_ENABLED',
     'LOCALAPPDATA',
     'XDG_CACHE_HOME',
   ]);

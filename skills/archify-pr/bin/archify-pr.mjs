@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const INSTALL_COMMAND = 'npx -y skills add tt-a1i/archify --skill archify --global --copy --yes';
+const INSTALL_COMMAND = 'follow the install steps in https://github.com/sieener/archify (README_EN.md) so archify sits beside archify-pr';
 const args = process.argv.slice(2);
 const wantsJson = args.includes('--json');
 const here = path.dirname(fileURLToPath(import.meta.url));

@@ -55,7 +55,8 @@ function silent(reason) {
 }
 
 function updatesDisabled() {
-  return process.env.ARCHIFY_UPDATE_CHECK_DISABLED === '1';
+  // Fork default: no network check unless the person opts in.
+  return process.env.ARCHIFY_UPDATE_CHECK_ENABLED !== '1' || process.env.ARCHIFY_UPDATE_CHECK_DISABLED === '1';
 }
 
 function isPlainObject(value) {

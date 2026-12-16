@@ -136,14 +136,15 @@ test('companion PR skill stays bounded and resolves its packaged references', ()
 test('companion PR skill keeps ask-first filtering, install boundaries and the rules switch', () => {
   const firstScreen = companionSkill.split('\n').slice(0, 20).join('\n');
   assert.match(firstScreen, /Prerequisite:[^\n]*core `archify` Skill/);
-  assert.match(firstScreen, /npx -y skills add tt-a1i\/archify/);
-  assert.match(companionSkill, /(?:default[^.\n]*`ask`|`ask`[^.\n]*default)/i);
+  assert.match(firstScreen, /github\.com\/sieener\/archify/);
+  assert.match(companionSkill, /`on-demand` \(default/);
   assert.match(companionSkill, /Materiality filter[\s\S]*Stay silent/);
   assert.match(companionSkill, /small single-point edit/);
   assert.match(companionSkill, /at most three short lines/);
   assert.match(companionSkill, /\[archify pr: on-demand\]/);
-  assert.match(companionSkill, /Never switch to `proactive` unasked/);
-  assert.match(companionSkill, /Never run `npx skills add`[\s\S]*unless the user explicitly asks/);
+  assert.match(companionSkill, /Never suggest `proactive` unasked/);
+  assert.match(companionSkill, /never write it yourself, to any rules file/);
+  assert.match(companionSkill, /Never install[\s\S]*unless the user explicitly asks/);
   assert.match(companionSkill, /archify-pr\/core-skill-missing/);
   assert.match(companionSkill, /bin\/archify-pr\.mjs/);
   const workflow = readFileSync(path.join(companionRoot, 'references/pr-workflow.md'), 'utf8');

@@ -56,7 +56,7 @@ async function seed(testFixture, { version = available, severity = 'normal' } = 
 }
 
 function updateEnv(testFixture, extra = {}) {
-  const env = { ...process.env,
+  const env = { ...process.env, ARCHIFY_UPDATE_CHECK_ENABLED: '1',
     ARCHIFY_UPDATE_RELEASE_PATH: testFixture.releasePath,
     ARCHIFY_UPDATE_CACHE_DIRECTORY: testFixture.cacheDirectory,
     ...extra,

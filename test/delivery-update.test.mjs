@@ -11,6 +11,8 @@ import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../skills
 import { startDeliveryUpdateCheck } from '../skills/archify/bin/delivery-update.mjs';
 import { runFinalize } from '../skills/archify/bin/finalize.mjs';
 
+process.env.ARCHIFY_UPDATE_CHECK_ENABLED = '1'; // the check is opt-in in this fork
+
 const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const installed = '2.15.0';
@@ -60,7 +62,7 @@ async function refreshExit(refresh) {
 }
 
 function env(testFixture) {
-  return { ...process.env,
+  return { ...process.env, ARCHIFY_UPDATE_CHECK_ENABLED: '1',
     ARCHIFY_UPDATE_RELEASE_PATH: testFixture.releasePath,
     ARCHIFY_UPDATE_CACHE_DIRECTORY: testFixture.cacheDirectory,
   };

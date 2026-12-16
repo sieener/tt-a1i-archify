@@ -225,7 +225,7 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
     assert.equal(fs.existsSync(path.join(installed, 'bin', 'archify-pr.mjs')), true);
     assert.equal(fs.existsSync(path.join(installed, 'references', 'pr-workflow.md')), true);
   });
-  await t.test('companion alone fails closed with skills/archify-pr/core-skill-missing', () => {
+  await t.test('companion alone fails closed with archify-pr/core-skill-missing', () => {
     const cwd = createTarget('no-core');
     install(source, ['--skill', 'archify-pr'], cwd);
     const json = runWrapper(cwd, 'archify-pr', ['doctor', '--json']);
@@ -234,8 +234,8 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
     assert.equal(receipt.schemaVersion, 1);
     assert.equal(receipt.ok, false);
     assert.equal(receipt.command, 'archify-pr');
-    assert.equal(receipt.diagnostics[0].code, 'skills/archify-pr/core-skill-missing');
-    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /npx -y skills add tt-a1i\/archify --skill skills/archify/);
+    assert.equal(receipt.diagnostics[0].code, 'archify-pr/core-skill-missing');
+    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /follow the install steps in https:\/\/github\.com\/sieener\/archify/);
     assert.deepEqual(installedNames(cwd), ['archify-pr']);
     const text = runWrapper(cwd, 'archify-pr', ['doctor']);
     assert.notEqual(text.status, 0);
@@ -245,7 +245,7 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
       ARCHIFY_BIN: path.join(cwd, 'missing-archify.mjs'),
     });
     assert.notEqual(badBin.status, 0);
-    assert.equal(JSON.parse(badBin.stdout).diagnostics[0].code, 'skills/archify-pr/core-skill-missing');
+    assert.equal(JSON.parse(badBin.stdout).diagnostics[0].code, 'archify-pr/core-skill-missing');
     const explicitBin = runWrapper(cwd, 'archify-pr', ['--help'], {
       ARCHIFY_BIN: path.join(repoRoot, 'skills', 'archify', 'bin', 'archify.mjs'),
     });
