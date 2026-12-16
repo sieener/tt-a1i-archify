@@ -112,24 +112,11 @@ When reporting verification details, distinguish artifact checks, browser eviden
 
 ## Code Analysis (local repository architecture)
 
-For a repository investigation, run `node bin/archify.mjs code-analysis prepare <repo-root> --out <analysis-dir> [--locale zh-CN|en] [--language ts|py|java|go|rust|c|cpp]`. Use `--locale zh-CN` for Chinese conversations. It creates `analysis/repo.analysis.html` with a source-backed workbench, interactive Atlas and captured AI tasks, then exits. No architecture JSON or diagram authoring is needed. Normal diagram requests end with their `finalize` delivery; analysis runs when the user requests investigation. Add `--ir <architecture.json>` only when a relevant diagram already exists or the user also wants authored architecture boundaries aligned with code evidence. This keeps the existing architecture/Atlas views and checked source mapping. Read [Code Analysis entry and investigation](modules/code-analysis/docs/USAGE.md#agent-entry-and-investigation) for adapter prerequisites, headless checks, interactive re-analysis and coverage limits. Deliver the analysis HTML with one or two scoped observations and its task-copy controls, or continue investigating in this conversation. Users need no maintenance objective or CLI knowledge. Analysis describes the working tree, including uncommitted source; keep authored commit evidence separate. Verify source before editing, make a scoped improvement or explain why to retain the structure, then rerun analysis and project tests. Report measured preparation time and tool gaps, preserve any separately delivered diagram on failure, and avoid claims that static or missing findings prove runtime failure or a fix.
+For a repository investigation, run `node bin/archify.mjs code-analysis prepare <repo-root> --out <analysis-dir>`; it writes `analysis/repo.analysis.html`. Read [Code Analysis entry](references/code-analysis-entry.md) for the options, deliverable and follow-up steps before running it.
 
 ## Optional viewer capabilities
 
-Architecture, Workflow, Sequence, Dataflow and Lifecycle nodes may carry optional plain-text `explanation` (1–1200 characters). The focused Semantic Passport offers Explain; prose stays outside canonical SVG and visual exports. Omit the field when the existing label, sublabel and sources are sufficient.
-
-Omit `meta.animation`. The Viewer’s Live/Still button controls playback, and the Viewer starts in Still when the reader has no saved preference.
-
-### Cross-diagram navigation (overview → module → detail across HTML artifacts)
-
-- Targets are same-directory `filename.html` only (optional `?` / `#`). No `../`, `/`, or schemes.
-- Node `href` is sugar for a one-entry list (label defaults to the node label). `drilldowns` wins if both are present.
-- One child: native SVG `<a>` + corner mark; click follows the link; Alt-click focuses Passport.
-- Several children: Passport lists every target; click focuses; Ctrl+click / double-click opens the first entry.
-- Child diagrams may set `meta.parentHref`. The header Back control appears when `parentHref` or URL `?from=` is present.
-- Examples: sibling pair `examples/drilldown-platform.architecture.json` ↔ `examples/drilldown-integrations.architecture.json`; multi-child `examples/drilldown-overview.architecture.json`.
-
-Read `references/viewer-runtime.md` only when the user explicitly asks for Share Cards, Route/Reach cards, motion, deep links, presentation, search/focus, or another Viewer Runtime feature.
+Read [Viewer capabilities](references/viewer-capabilities.md) for node `explanation`, `meta.animation` and cross-diagram navigation (`href`, `drilldowns`, `parentHref`). Read `references/viewer-runtime.md` only when the user explicitly asks for Share Cards, Route/Reach cards, motion, deep links, presentation, search/focus, or another Viewer Runtime feature.
 
 ## Setup and fallback
 
