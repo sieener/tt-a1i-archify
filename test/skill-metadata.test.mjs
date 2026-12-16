@@ -166,31 +166,27 @@ test('contributor review skill is internal and retains its repository references
   }
 });
 
-test('explainer instructions default to one offer per conversation and require opt-in for automatic pages', () => {
+test('explainer instructions default to on-demand and never write the mode into rules files', () => {
   const { description } = parse(frontmatter[1]);
-  assert.match(description, /by default, briefly offer/i);
-  assert.match(description, /generate only on request/i);
-  for (const mode of ['on-demand', 'proactive']) {
-    assert.ok(description.includes('[archify explainer: ' + mode + ']'));
-  }
+  assert.match(description, /on request only/i);
 
   assert.match(skill, /Use `explainer` directly when the user asks/);
-  assert.match(skill, /Explainer mode is `offer` by default/);
+  assert.match(skill, /Explainer mode is `on-demand` by default/);
   const offer = skill.match(/^  - `offer`.*$/m)?.[0];
   assert.ok(offer, 'the offer mode must define its own policy');
   assert.match(offer, /Never generate a page unasked/);
   assert.match(offer, /answer in text first/);
   assert.match(offer, /at most one brief offer per conversation/);
-  assert.match(skill, /`on-demand`\. Make a page only when asked and never offer one/);
+  assert.match(skill, /`on-demand` \(default, no line needed\)\. Make a page only when asked and never offer one/);
   assert.match(skill, /`proactive` \(opt-in\)[^.]*\. Also make a page unasked/);
   assert.match(skill, /`always-on` \(opt-in only\)[^.]*\. Every eligible reply[^\n]*at most four panels/);
-  for (const mode of ['on-demand', 'proactive', 'always-on']) {
+  for (const mode of ['on-demand', 'offer', 'proactive', 'always-on']) {
     assert.ok(skill.includes('`[archify explainer: ' + mode + ']`'));
   }
-  assert.match(skill, /Only when the user asks to switch modes[^\n]*global rules file/);
-  assert.match(skill, /Deleting the line restores `offer`/);
-  assert.match(skill, /Never switch to `proactive` or `always-on` unasked/);
-  assert.match(explainerAuthoring, /default `offer` mode[^\n]*at most once per conversation/);
+  assert.match(skill, /the person adds one `\[archify explainer: <mode>\]` line to their own global rules[^\n]*never write it yourself/);
+  assert.doesNotMatch(skill, /~\/\.codex\/AGENTS\.md|~\/\.claude\/CLAUDE\.md/);
+  assert.match(skill, /Never suggest `proactive` or `always-on` unasked/);
+  assert.match(explainerAuthoring, /default `on-demand` mode[^\n]*never offers one/);
 });
 
 test('explainer exclusions suppress both offers and pages in every mode', () => {
@@ -219,22 +215,12 @@ test('a delivered explainer ends its reply with a descriptive absolute-path link
   assert.match(explainerAuthoring, /Hosts differ[^\n]*do not tell the user a link is clickable or was opened in a host where you have not seen that happen/);
 });
 
-test('every README documents the once-per-conversation default and all mode switches', () => {
-  const readmes = {
-    'README.md': /once per conversation/,
-    'README_EN.md': /once per conversation/,
-    'README_ZH.md': /每次对话最多提一次/,
-    'README_JA.md': /会話につき一度だけ/,
-    'README_KO.md': /대화당 한 번만/,
-  };
-  for (const [name, frequency] of Object.entries(readmes)) {
+test('every README documents all mode switches', () => {
+  for (const name of ['README.md', 'README_EN.md', 'README_ZH.md', 'README_JA.md', 'README_KO.md']) {
     const readme = readFileSync(path.join(repositoryRoot, name), 'utf8');
-    assert.match(readme, /`offer`/, name + ' names the default mode');
-    assert.match(readme, frequency, name + ' describes offer frequency');
     for (const mode of ['on-demand', 'proactive', 'always-on']) {
       assert.ok(readme.includes('`[archify explainer: ' + mode + ']`'), name + ' names the ' + mode + ' switch');
     }
-    assert.match(readme, /~\/\.codex\/AGENTS\.md/, name + ' names a global rules file');
   }
 });
 

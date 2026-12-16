@@ -174,7 +174,7 @@ export function resolvePrPolicy({ repoRoot, mode, target, globalRulesFile, env =
   const contributing = readPolicy(path.join(root, 'CONTRIBUTING.md'), true);
   const agents = readPolicy(path.join(root, 'AGENTS.md'), true);
   const global = personalPolicy(root, { globalRulesFile, env });
-  return { mode: 'ask', target: 'body', source: 'default', ...contributing, ...agents, ...global, ...(mode !== undefined ? { mode, source: 'cli' } : {}), ...(target !== undefined ? { target, source: 'cli' } : {}) };
+  return { mode: 'on-demand', target: 'body', source: 'default', ...contributing, ...agents, ...global, ...(mode !== undefined ? { mode, source: 'cli' } : {}), ...(target !== undefined ? { target, source: 'cli' } : {}) };
 }
 
 function initialize(directory, result) {

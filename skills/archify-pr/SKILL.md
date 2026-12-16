@@ -1,6 +1,6 @@
 ---
 name: archify-pr
-description: "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. When a pull request carries material architectural, flow, schema, or async-state changes, lightly offer optional Archify PR diagrams and their review benefit without forcing them; build and attach Camo-safe dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core Skill."
+description: "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. When a pull request carries material architectural, flow, schema, or async-state changes, build and attach Camo-safe dual-theme story or static diagrams only when the user explicitly asks (or has set the `ask` mode in their own rules). Requires the companion archify core Skill."
 license: Apache-2.0
 metadata:
   version: "3.3"
@@ -42,13 +42,13 @@ When the user only asks to create or summarize a PR:
 
 ## Interaction modes
 
-- `ask` (default, no rules line needed): offer diagrams for material changes only, then follow the user's answer.
-- `on-demand`: never offer; act only on an explicit request. Rule line: `[archify pr: on-demand]`.
+- `on-demand` (default, no rules line needed): never offer; act only on an explicit request. Rule line: `[archify pr: on-demand]`.
+- `ask`: offer diagrams for material changes only, then follow the user's answer. Rule line: `[archify pr: ask]`.
 - `proactive`: build and attach for material changes without asking. Only when the user explicitly requests this mode. Rule line: `[archify pr: proactive]`.
 
-A rule may also select the attach target, for example `[archify pr: ask, target=comment]`. An explicit request takes precedence (pass `--mode` or `--target` to preflight), followed by the current agent’s personal rules, then the repository root’s `AGENTS.md` or `CONTRIBUTING.md`. The default is `ask` with target `body`. Repository rules requesting `proactive` resolve to `ask`. Preflight discovers personal rules for Codex, Claude Code, Cursor and Devin. See [personal rule discovery](references/pr-workflow.md#personal-rule-discovery); pass `--global-rules <path>` to select the current agent’s personal file explicitly.
+A rule may also select the attach target, for example `[archify pr: ask, target=comment]`. An explicit request takes precedence (pass `--mode` or `--target` to preflight), followed by the current agent’s personal rules, then the repository root’s `AGENTS.md` or `CONTRIBUTING.md`. The default is `on-demand` with target `body`. Repository rules requesting `proactive` resolve to `ask`. Preflight discovers personal rules for Codex, Claude Code, Cursor and Devin. See [personal rule discovery](references/pr-workflow.md#personal-rule-discovery); pass `--global-rules <path>` to select the current agent’s personal file explicitly.
 
-To switch personal modes, only when the user asks, write or replace one rule line in the current agent's global rules file (such as `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.config/devin/AGENTS.md`) and name the file. Deleting the line restores the repository or default policy. Never switch to `proactive` unasked.
+To change the mode, the person adds the rule line (`[archify pr: <mode>]`) to their own global rules (their dotfiles' rules file). When they ask to switch, tell them the line and never write it yourself, to any rules file. Removing the line restores the repository or default policy. Never suggest `proactive` unasked.
 
 ## Materiality filter
 

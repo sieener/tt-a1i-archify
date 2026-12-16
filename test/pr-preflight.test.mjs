@@ -51,7 +51,7 @@ test('preflight: uses merge-base and committed head, excluding base-only and dir
   assert.deepEqual(receipt.stats, { filesChanged: 1, additions: 45, deletions: 1 });
   assert.deepEqual(receipt.files.map((file) => file.path), ['source.js']);
   assert.equal(receipt.materiality.shouldOffer, true);
-  assert.deepEqual(receipt.policy, { mode: 'ask', target: 'body', source: 'default' });
+  assert.deepEqual(receipt.policy, { mode: 'on-demand', target: 'body', source: 'default' });
 });
 
 test('preflight: discovers origin HEAD first, then main/dev/master fallbacks, and fails clearly without a base', (t) => {
@@ -160,7 +160,7 @@ test('preflight: policy examples cannot grant proactive consent', (t) => {
     '```<!-- example info', '[archify pr: proactive]', '```',
     '<!-- unclosed comment', '[archify pr: proactive]', '-->',
   ].join('\n'));
-  assert.deepEqual(resolvePrPolicy({ repoRoot: root, globalRulesFile: global }), { mode: 'ask', target: 'body', source: 'default' });
+  assert.deepEqual(resolvePrPolicy({ repoRoot: root, globalRulesFile: global }), { mode: 'on-demand', target: 'body', source: 'default' });
   fs.appendFileSync(global, '\n[archify pr: on-demand, target=comment]\n');
   assert.deepEqual(resolvePrPolicy({ repoRoot: root, globalRulesFile: global }), { mode: 'on-demand', target: 'comment', source: global });
   assert.equal(classifyPrFile('db/schema.sql'), 'schema');
