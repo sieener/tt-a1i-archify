@@ -6,9 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { after, test } from 'node:test';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const checker = path.join(skillRoot, 'scripts/check-render-output.mjs');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-svg-path-checker-'));

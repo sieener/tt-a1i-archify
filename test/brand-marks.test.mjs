@@ -8,15 +8,15 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { failedDiagnostic, showcase } from './helpers/showcase-validation.mjs';
-import { BRAND_MARKS } from '../archify/renderers/shared/generated-brand-marks.mjs';
-import { isPrivateBrandAddress, prepareDiagramBrandMarks } from '../archify/renderers/shared/brand-marks.mjs';
+import { BRAND_MARKS } from '../skills/archify/renderers/shared/generated-brand-marks.mjs';
+import { isPrivateBrandAddress, prepareDiagramBrandMarks } from '../skills/archify/renderers/shared/brand-marks.mjs';
 import {
   THIRD_PARTY_NOTICE_DISCLOSURE_COUNT,
   validateThirdPartyNotices,
 } from '../scripts/third-party-notices-contract.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-brand-marks-'));
 const cases = {
@@ -263,7 +263,7 @@ test('branded lifecycle states move the semantic stamp left and keep the brand a
 });
 
 test('known-brand URLs use the bundled vector instead of the network', () => {
-  const moduleUrl = new URL('../archify/renderers/shared/brand-marks.mjs', import.meta.url);
+  const moduleUrl = new URL('../skills/archify/renderers/shared/brand-marks.mjs', import.meta.url);
   const cold = spawnSync(process.execPath, ['--input-type=module', '--eval', `
     const { findBrandMark } = await import(${JSON.stringify(moduleUrl.href)});
     if (findBrandMark('https://github.com/tt-a1i/archify')?.id !== 'github') process.exit(1);

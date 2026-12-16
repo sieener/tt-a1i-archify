@@ -9,7 +9,7 @@ import { PUBLISHED_CASES } from '../src/data/published-cases.mjs';
 import { sitePages } from '../src/data/site-urls.mjs';
 import { taskCases } from '../src/data/task-cases.mjs';
 import { sourceCases } from '../src/data/source-cases.mjs';
-import { publicGuideData, SCENARIO_RECIPES, startPromptsFor } from '../../archify/recipes/scenarios.mjs';
+import { publicGuideData, SCENARIO_RECIPES, startPromptsFor } from '../../skills/archify/recipes/scenarios.mjs';
 
 const root = process.env.ARCHIFY_SITE_ROOT || fileURLToPath(new URL(process.env.ARCHIFY_SITE_TARGET === 'cloudflare' ? '../dist-cloudflare/' : '../dist/', import.meta.url));
 const cloudflare = process.env.ARCHIFY_SITE_TARGET === 'cloudflare' || path.basename(root) === 'dist-cloudflare';
@@ -108,7 +108,7 @@ test('initial Chinese homepage links to the localized flowchart comparison', () 
 
 for (const lang of ['en', 'zh']) {
   test(`initial ${lang} pages distinguish supported types from selected recipes and use the release channel`, () => {
-    const release = JSON.parse(fs.readFileSync(new URL('../../archify/skill-release.json', import.meta.url)));
+    const release = JSON.parse(fs.readFileSync(new URL('../../skills/archify/skill-release.json', import.meta.url)));
     for (const name of ['index', 'guide', 'start']) {
       const inventory = clean(text(byClass(read(name, lang), 'supported-diagrams')[0]));
       for (const label of lang === 'zh' ? ['类图', '树图', '时间线', '瀑布图', '精选入门示例'] : ['Class', 'Tree', 'Timeline', 'Waterfall', 'selected starting points']) assert.ok(inventory.includes(label), `${name}: ${label}`);

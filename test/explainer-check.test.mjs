@@ -6,12 +6,12 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import { parse } from 'parse5';
-import {checkExplainerHtml,findExplainerMarkup,isExplainerHtml,scanHtml} from '../archify/explainer/check.mjs';
-import {checkRenderOutputHtml} from '../archify/scripts/check-render-output.mjs';
-import {computeExplainerRevision} from '../archify/explainer/revision.mjs';
-import {packPageBundle, unpackPageBundle} from '../archify/explainer/page-bundle.mjs';
-import {prepareExplainer} from '../archify/explainer/prepare.mjs';
-import {renderExplainer} from '../archify/explainer/render.mjs';
+import {checkExplainerHtml,findExplainerMarkup,isExplainerHtml,scanHtml} from '../skills/archify/explainer/check.mjs';
+import {checkRenderOutputHtml} from '../skills/archify/scripts/check-render-output.mjs';
+import {computeExplainerRevision} from '../skills/archify/explainer/revision.mjs';
+import {packPageBundle, unpackPageBundle} from '../skills/archify/explainer/page-bundle.mjs';
+import {prepareExplainer} from '../skills/archify/explainer/prepare.mjs';
+import {renderExplainer} from '../skills/archify/explainer/render.mjs';
 const hash=text=>createHash('sha256').update(text).digest('hex');
 const json=value=>JSON.stringify(value).replace(/[<>&]/g,c=>`\\u${c.charCodeAt(0).toString(16).padStart(4,'0')}`);
 function fixture({children={},dependencies=[],asset,quality=Object.keys(children).length?'showcase':'standard',sources=[],excerpts={}}={}) {
@@ -26,7 +26,7 @@ function fixture({children={},dependencies=[],asset,quality=Object.keys(children
 }
 test('zero native diagrams is a valid explainer family and CLI check dispatch',()=>{
  const html=fixture();assert.equal(checkExplainerHtml(html).ok,true);
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'explainer-check-test-'));try {const file=path.join(dir,'page.html');fs.writeFileSync(file,html);const run=spawnSync(process.execPath,['archify/scripts/check-render-output.mjs',file],{encoding:'utf8'});assert.equal(run.status,0,run.stdout+run.stderr);assert.equal(JSON.parse(run.stdout).family,'explainer');}finally{fs.rmSync(dir,{recursive:true,force:true});}
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'explainer-check-test-'));try {const file=path.join(dir,'page.html');fs.writeFileSync(file,html);const run=spawnSync(process.execPath,['skills/archify/scripts/check-render-output.mjs',file],{encoding:'utf8'});assert.equal(run.status,0,run.stdout+run.stderr);assert.equal(JSON.parse(run.stdout).family,'explainer');}finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 test('Explainer reports declarative Shadow DOM at each HTML template start tag', () => {
   const html = fixture().replace('</main>', [
@@ -311,7 +311,7 @@ test('render output dispatch uses only effective Explainer marker attributes', (
 
 test('explainer checker receipts identify the raw stdin bytes', () => {
   const input = Buffer.concat([Buffer.from(fixture() + '<!--'), Buffer.from([0xff]), Buffer.from('-->')]);
-  const run = spawnSync(process.execPath, ['archify/scripts/check-render-output.mjs', '--stdin'], {
+  const run = spawnSync(process.execPath, ['skills/archify/scripts/check-render-output.mjs', '--stdin'], {
     input, encoding: 'utf8',
   });
   assert.equal(run.status, 0, run.stdout + run.stderr);
@@ -512,7 +512,7 @@ test('archify check --json emits a failure receipt for malformed embedded resour
   try {
     const file = path.join(dir, 'page.html');
     fs.writeFileSync(file, html);
-    const run = spawnSync(process.execPath, ['archify/bin/archify.mjs', 'check', file, '--json'], { encoding: 'utf8' });
+    const run = spawnSync(process.execPath, ['skills/archify/bin/archify.mjs', 'check', file, '--json'], { encoding: 'utf8' });
     assert.ifError(run.error);
     assert.equal(run.status, 1, run.stdout + run.stderr);
     const receipt = JSON.parse(run.stdout);
@@ -822,7 +822,7 @@ test('rendered Explainer images must each match their own compact manifest entry
       const memProbe = [
         'import fs from "node:fs";',
         'import v8 from "node:v8";',
-        'import { checkExplainerHtml, findExplainerMarkup } from "./archify/explainer/check.mjs";',
+        'import { checkExplainerHtml, findExplainerMarkup } from "./skills/archify/explainer/check.mjs";',
         'const html = fs.readFileSync(process.argv[1], "utf8");',
         'global.gc();',
         'const heapBefore = process.memoryUsage().heapUsed;',
@@ -1200,7 +1200,7 @@ for (const valid of [true, false]) {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'explainer-flush-'));
   try {
    const file=path.join(dir,'page.html');fs.writeFileSync(file,html);
-   const run=spawnSync(process.execPath,['archify/scripts/check-render-output.mjs',file],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:30000});
+   const run=spawnSync(process.execPath,['skills/archify/scripts/check-render-output.mjs',file],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:30000});
    assert.ifError(run.error);
    assert.equal(run.status,valid?0:1,run.stderr);
    const receipt=JSON.parse(run.stdout); // Reject truncated JSON or a second receipt.

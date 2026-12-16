@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createRouter } from '../archify/renderers/architecture/routing.mjs';
-import { reservedLabelRect } from '../archify/renderers/architecture/labels.mjs';
-import { labelPoint, properSegmentIntersection, routeHonorsEndpointSides } from '../archify/renderers/shared/geometry.mjs';
-import { textUnits } from '../archify/renderers/shared/utils.mjs';
+import { createRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { reservedLabelRect } from '../skills/archify/renderers/architecture/labels.mjs';
+import { labelPoint, properSegmentIntersection, routeHonorsEndpointSides } from '../skills/archify/renderers/shared/geometry.mjs';
+import { textUnits } from '../skills/archify/renderers/shared/utils.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -92,7 +92,7 @@ test('the architecture renderer reserves extra room only for an automatic canvas
     components: [...boxes.values()].map(b => ({ id: b.id, label: b.id, type: 'backend', pos: [b.x, b.y], size: [b.width, b.height] })),
     connections,
   };
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   const reports = [];
   for (const fixed of [false, true]) {
     if (fixed) diagram.meta.viewBox = [720, 700];

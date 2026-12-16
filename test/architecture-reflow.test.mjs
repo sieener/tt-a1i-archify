@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { normalizeRoutePoints, properSegmentIntersection } from '../archify/renderers/shared/geometry.mjs';
+import { normalizeRoutePoints, properSegmentIntersection } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
 
 function render(t, components, connections) {
   const directory = mkdtempSync(join(tmpdir(), 'archify-reflow-'));

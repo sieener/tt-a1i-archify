@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { parse } from 'yaml';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.join(here, '..', 'archify');
+const skillRoot = path.join(here, '..', 'skills', 'archify');
 const skill = readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8');
 const defaults = readFileSync(path.join(skillRoot, 'references', 'authoring-defaults.md'), 'utf8');
 const updateAwareness = readFileSync(path.join(skillRoot, 'references', 'update-awareness.md'), 'utf8');
@@ -104,7 +104,7 @@ test('main skill description does not claim pull-request or diff triggers', () =
 });
 
 test('companion PR skill frontmatter stays portable and owns the PR triggers', () => {
-  assert.ok(companionFrontmatter, 'archify-pr/SKILL.md must start with YAML frontmatter');
+  assert.ok(companionFrontmatter, 'skills/archify-pr/SKILL.md must start with YAML frontmatter');
   const metadata = parse(companionFrontmatter[1]);
   const main = parse(frontmatter[1]);
   assert.equal(metadata.name, 'archify-pr');
@@ -122,14 +122,14 @@ test('companion PR skill frontmatter stays portable and owns the PR triggers', (
 
 test('companion PR skill stays bounded and resolves its packaged references', () => {
   const lines = companionSkill.trimEnd().split('\n');
-  assert.ok(lines.length <= 160, `archify-pr/SKILL.md is ${lines.length} lines; keep it at 160 or fewer`);
+  assert.ok(lines.length <= 160, `skills/archify-pr/SKILL.md is ${lines.length} lines; keep it at 160 or fewer`);
   const references = [...companionSkill.matchAll(/`((?:bin|references)\/[^`\s]+)`/g)]
     .map((match) => match[1])
     .filter((reference) => !/[<>{}*\[\]]/.test(reference));
   assert.ok(references.length > 0, 'expected literal companion-skill references');
   for (const reference of new Set(references)) {
     assert.equal(existsSync(path.join(companionRoot, reference)), true,
-      `archify-pr/SKILL.md references missing packaged path ${reference}`);
+      `skills/archify-pr/SKILL.md references missing packaged path ${reference}`);
   }
 });
 

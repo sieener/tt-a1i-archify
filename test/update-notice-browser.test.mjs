@@ -6,11 +6,11 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
-import { injectUpdateNotice } from '../archify/bin/update-notice.mjs';
-import { inspectPublicHtml } from '../archify/explainer/browser-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
+import { injectUpdateNotice } from '../skills/archify/bin/update-notice.mjs';
+import { inspectPublicHtml } from '../skills/archify/explainer/browser-check.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const chromeConfigured = Object.prototype.hasOwnProperty.call(process.env, 'ARCHIFY_CHROME');
 const chromePath = chromeConfigured ? findChrome() : null;
 if (chromeConfigured && !chromePath) {
@@ -187,7 +187,7 @@ test('the Viewer notice docks without moving the diagram, copies offline, and su
 test('Explainer image export is unchanged by a visible update notice', {
   skip: chromePath ? false : 'Set ARCHIFY_CHROME to run the real browser regression.',
 }, async () => {
-  const { renderExplainer } = await import('../archify/explainer/render.mjs');
+  const { renderExplainer } = await import('../skills/archify/explainer/render.mjs');
   const document = { schema_version: 1, diagram_type: 'explainer', meta: { id: 'notice-export', title: 'Notice export', locale: 'en' }, answer: { summary: 'Read the cache first.', reasons: ['Fewer database queries'], scope: 'Illustrative request path' }, panels: [{ id: 'why', title: 'Why does it work?', blocks: [{ id: 'claim', type: 'prose', text: 'A cached read is fast.' }] }], sources: [{ id: 'example', title: 'Example' }] };
   const plainHtml = renderExplainer(document, { preparedSources: { sources: { example: { id: 'example', title: 'Example' } } }, sourceText: JSON.stringify(document) });
   const injected = injectUpdateNotice(plainHtml, {

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const repoRoot = path.dirname(skillRoot);
 const runner = path.join(repoRoot, 'scripts/run-browser-tests.mjs');
 const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number);

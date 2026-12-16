@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const examples = {
   tree: 'payment-platform.tree.json', class: 'payments.class.json',
   timeline: 'payment-incident.timeline.json', waterfall: 'checkout-request.waterfall.json',

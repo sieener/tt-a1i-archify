@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { ChromeVisualBrowser, findChrome } from '../../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../../skills/archify/bin/visual-check.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 export const DATA_BRANCH = 'contributor-cards';

@@ -37,11 +37,11 @@ function fixture() {
   // copies are byte-identical to HEAD and no fixture commit is needed.
   const contractFiles = [
     'scripts/stage-clean-skill.mjs',
-    'archify/renderers/shared/atomic-output.mjs',
-    'archify/renderers/shared/output-path.mjs',
-    'archify/renderers/shared/path-semantics.mjs',
-    'archify/renderers/shared/portable-path.mjs',
-    'archify/renderers/shared/sidecar-path.mjs',
+    'skills/archify/renderers/shared/atomic-output.mjs',
+    'skills/archify/renderers/shared/output-path.mjs',
+    'skills/archify/renderers/shared/path-semantics.mjs',
+    'skills/archify/renderers/shared/portable-path.mjs',
+    'skills/archify/renderers/shared/sidecar-path.mjs',
     'integrations/deepseek-harness/scripts/release-source.mjs',
     'integrations/deepseek-harness/scripts/pack.mjs',
   ];

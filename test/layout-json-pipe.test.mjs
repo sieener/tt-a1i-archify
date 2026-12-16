@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 
 // A pipe holds 8 KiB on macOS and 64 KiB on Linux before it blocks, so every
 // fixture below produces a layout report well past both sizes.

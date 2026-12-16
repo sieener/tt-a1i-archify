@@ -9,7 +9,7 @@ import {
   sameEntry,
   sameLocation,
   sameParent,
-} from '../archify/renderers/shared/path-semantics.mjs';
+} from '../skills/archify/renderers/shared/path-semantics.mjs';
 
 function scratchDirectory(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-path-semantics-'));

@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateSchema } from '../archify/renderers/shared/validator.mjs';
+import { validateSchema } from '../skills/archify/renderers/shared/validator.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 for (const quality of ['standard', 'showcase']) {
   test(`sequence ${quality} names unsupported self-messages without advertising a spacing repair`, t => {

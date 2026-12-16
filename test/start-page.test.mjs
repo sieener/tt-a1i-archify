@@ -6,10 +6,10 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { SCENARIO_RECIPES, startPromptsFor } from '../archify/recipes/scenarios.mjs';
+import { SCENARIO_RECIPES, startPromptsFor } from '../skills/archify/recipes/scenarios.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const repoRoot = path.resolve(skillRoot, '..');
 
 class FakeElement {

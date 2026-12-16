@@ -5,13 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 
 // Actual Chrome downloads for the #1024 filename policy: the authored
 // `.header h1` names the file in every locale; without it the complete
 // document.title is kept, suffix-like words included; `diagram` is the
 // last resort. Adapted from @BlueboxC's fork test for the same policy.
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 
 test('Export downloads name files from the authored heading, then the complete page title', {

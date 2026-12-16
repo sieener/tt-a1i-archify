@@ -8,9 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-import { startPreview } from '../archify/bin/preview.mjs';
+import { startPreview } from '../skills/archify/bin/preview.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function bounded(promise, message, timeout = 1500) {

@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {parseExplainer} from '../archify/explainer/parse.mjs';
-import {validateExplainer} from '../archify/explainer/validate.mjs';
-import {prepareExplainer} from '../archify/explainer/prepare.mjs';
-import {renderExplainer} from '../archify/explainer/render.mjs';
-import {checkExplainerHtml} from '../archify/explainer/check.mjs';
-import {applyRepairChanges} from '../archify/renderers/shared/reference-repair.mjs';
-import {collectExplanations} from '../archify/renderers/shared/diagram-semantics.mjs';
-import {NODE_COLLECTIONS} from '../archify/renderers/shared/node-collections.mjs';
-import {verifyRepositoryEvidence} from '../archify/renderers/shared/repository-evidence.mjs';
+import {parseExplainer} from '../skills/archify/explainer/parse.mjs';
+import {validateExplainer} from '../skills/archify/explainer/validate.mjs';
+import {prepareExplainer} from '../skills/archify/explainer/prepare.mjs';
+import {renderExplainer} from '../skills/archify/explainer/render.mjs';
+import {checkExplainerHtml} from '../skills/archify/explainer/check.mjs';
+import {applyRepairChanges} from '../skills/archify/renderers/shared/reference-repair.mjs';
+import {collectExplanations} from '../skills/archify/renderers/shared/diagram-semantics.mjs';
+import {NODE_COLLECTIONS} from '../skills/archify/renderers/shared/node-collections.mjs';
+import {verifyRepositoryEvidence} from '../skills/archify/renderers/shared/repository-evidence.mjs';
 import {createScratchDirectory} from './helpers/scratch-directory.mjs';
 
 const base=()=>({schema_version:1,diagram_type:'explainer',meta:{id:'artifact',title:'Cache explanation'},answer:{summary:'Read the cache first.'},panels:[{id:'reasoning',title:'Why does it work?',blocks:[{id:'claim',type:'prose',text:'A cache stores a temporary copy.'}]}],sources:[{id:'evidence',title:'Stated facts'}]});
@@ -19,8 +19,8 @@ const blocks=document=>document.panels[0].blocks;
 const check=(document,code)=>{const result=validateExplainer(document);assert.equal(result.ok,false);const issue=result.diagnostics.find(issue=>issue.code===`explainer/${code}`);assert.ok(issue,JSON.stringify(result.diagnostics));assert.ok(issue.subject.line>=1);assert.ok(issue.subject.component);assert.ok(issue.evidence.reason);assert.ok(issue.evidence.example);return issue;};
 
 test('the native node collections match the schemas and serve all three readers', () => {
-  const schemas = new URL('../archify/schemas/', import.meta.url);
-  const examples = new URL('../archify/examples/', import.meta.url);
+  const schemas = new URL('../skills/archify/schemas/', import.meta.url);
+  const examples = new URL('../skills/archify/examples/', import.meta.url);
   const readJson = (directory, file) => JSON.parse(fs.readFileSync(new URL(file, directory), 'utf8'));
   const exampleFiles = fs.readdirSync(examples).sort();
   const schemaCollections = {};

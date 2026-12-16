@@ -5,15 +5,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compositionImbalance } from '../archify/renderers/architecture/automatic-placement-candidates.mjs';
-import { createArchitectureRouter } from '../archify/renderers/architecture/routing.mjs';
-import { normalizeRoutePoints, routeBudgetMetrics, routeHonorsEndpointSides } from '../archify/renderers/shared/geometry.mjs';
-import { layoutReportFromSvg } from '../archify/renderers/shared/layout-report.mjs';
-import { extractCanonicalSvg } from '../archify/renderers/shared/svg-bake.mjs';
+import { compositionImbalance } from '../skills/archify/renderers/architecture/automatic-placement-candidates.mjs';
+import { createArchitectureRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { normalizeRoutePoints, routeBudgetMetrics, routeHonorsEndpointSides } from '../skills/archify/renderers/shared/geometry.mjs';
+import { layoutReportFromSvg } from '../skills/archify/renderers/shared/layout-report.mjs';
+import { extractCanonicalSvg } from '../skills/archify/renderers/shared/svg-bake.mjs';
 import { denseArchitecture } from './helpers/dense-architecture.mjs';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
-const checker = fileURLToPath(new URL('../archify/scripts/check-render-output.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const checker = fileURLToPath(new URL('../skills/archify/scripts/check-render-output.mjs', import.meta.url));
 
 function run(script, args, env = process.env) {
   const result = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', env });

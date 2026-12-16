@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(root, 'bin/archify.mjs');
 
 function component(id, pos, size = [120, 60]) {

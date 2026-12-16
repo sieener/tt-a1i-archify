@@ -5,14 +5,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { textUnits } from '../archify/renderers/shared/utils.mjs';
-import { minimumNodeTextWidth } from '../archify/renderers/shared/text-fit.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
+import { textUnits } from '../skills/archify/renderers/shared/utils.mjs';
+import { minimumNodeTextWidth } from '../skills/archify/renderers/shared/text-fit.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
 import { diagramCheck } from './helpers/scene-repairs.mjs';
 import { failedDiagnostic, showcase } from './helpers/showcase-validation.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 
 function renderOutcome(doc, publicCli = false) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-column-fit-'));

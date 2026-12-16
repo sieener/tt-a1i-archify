@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { sidecarPaths } from '../archify/bin/visual-check.mjs';
-import { sidecarNamespaceComponentKey } from '../archify/renderers/shared/path-semantics.mjs';
+import { sidecarPaths } from '../skills/archify/bin/visual-check.mjs';
+import { sidecarNamespaceComponentKey } from '../skills/archify/renderers/shared/path-semantics.mjs';
 
 function basenameFits(file) {
   const name = path.basename(file);

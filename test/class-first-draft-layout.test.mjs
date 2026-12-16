@@ -6,11 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { collectAmbiguousCorridors, properSegmentIntersection, rectsOverlap } from '../archify/renderers/shared/geometry.mjs';
+import { collectAmbiguousCorridors, properSegmentIntersection, rectsOverlap } from '../skills/archify/renderers/shared/geometry.mjs';
 import { routeHugs } from './helpers/route-hugs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const renderer = path.join(skillRoot, 'renderers', 'class', 'render-class.mjs');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const fixtures = path.join(__dirname, 'fixtures', 'class-first-draft');

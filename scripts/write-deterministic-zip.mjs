@@ -14,9 +14,9 @@ import {
   removeOwnedRegularFile,
   verifyAtomicOutput,
   verifyRegularFileBinding,
-} from '../archify/renderers/shared/atomic-output.mjs';
-import { validateNativeOutputPath } from '../archify/renderers/shared/output-path.mjs';
-import { validatePortablePathSet } from '../archify/renderers/shared/portable-path.mjs';
+} from '../skills/archify/renderers/shared/atomic-output.mjs';
+import { validateNativeOutputPath } from '../skills/archify/renderers/shared/output-path.mjs';
+import { validatePortablePathSet } from '../skills/archify/renderers/shared/portable-path.mjs';
 
 function usage() {
   console.error([

@@ -5,10 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
-const checker = fileURLToPath(new URL('../archify/scripts/check-render-output.mjs', import.meta.url));
+const checker = fileURLToPath(new URL('../skills/archify/scripts/check-render-output.mjs', import.meta.url));
 
 function sharedCrossingWorkflow() {
   return {
@@ -30,7 +30,7 @@ function sharedCrossingWorkflow() {
 test('shared crossings retain actionable diagnostics in public compilation and layout JSON', (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-crossing-diagnostics-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const renderer = fileURLToPath(new URL('../archify/renderers/workflow/render-workflow.mjs', import.meta.url));
+  const renderer = fileURLToPath(new URL('../skills/archify/renderers/workflow/render-workflow.mjs', import.meta.url));
   for (const profile of ['standard', 'showcase']) {
     const workflow = sharedCrossingWorkflow();
     workflow.meta.quality_profile = profile;

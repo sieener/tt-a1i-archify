@@ -6,10 +6,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { intrinsicWorkflow, planningWorkflow } from '../archify/renderers/workflow/workflow-migration-geometry.mjs';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
+import { intrinsicWorkflow, planningWorkflow } from '../skills/archify/renderers/workflow/workflow-migration-geometry.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contracts = {

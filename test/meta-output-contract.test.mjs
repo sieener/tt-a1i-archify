@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const architectureExample = path.join(skillRoot, 'examples', 'web-app.architecture.json');
 const workflowFixture = path.join(

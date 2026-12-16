@@ -12,7 +12,7 @@ import {
   validateCanonicalUtcTimestamp,
   validateLocalRelease,
   validateStableUpdateManifest,
-} from '../archify/scripts/update-contract.mjs';
+} from '../skills/archify/scripts/update-contract.mjs';
 
 function localRelease(overrides = {}) {
   return {

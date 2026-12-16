@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the distributable skill archive from the archify/ folder.
+# Build the distributable skill archive from the skills/archify/ folder.
 # Usage: scripts/build-zip.sh [output.zip]
 set -euo pipefail
 
@@ -11,7 +11,7 @@ out="${1:-$repo_root/archify.zip}"
 # This validation-only mode is read-only and does not create parent paths.
 node "$repo_root/scripts/write-deterministic-zip.mjs" --validate-output "$out"
 
-# Runtime consumers support every Node version declared by archify/package.json,
+# Runtime consumers support every Node version declared by skills/archify/package.json,
 # but canonical ZIP bytes depend on the Node/zlib toolchain. CI and releases use
 # official Node 22 with its bundled zlib. Distributions linked against a system
 # zlib can produce different bytes even at the same Node version.

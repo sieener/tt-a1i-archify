@@ -1,6 +1,6 @@
 packages:
-  - archify
-  - archify/modules/code-analysis
+  - skills/archify
+  - skills/archify/modules/code-analysis
 
 overrides:
   fast-uri: ^3.1.7

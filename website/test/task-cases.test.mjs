@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
-import { ChromeVisualBrowser, findChrome } from '../../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../../skills/archify/bin/visual-check.mjs';
 import { galleryManifest, taskCases } from '../src/data/task-cases.mjs';
 import { canonicalUrl, sitePages } from '../src/data/site-urls.mjs';
 import { selectedArtifacts, validateTaskCases } from '../scripts/publish-seo.mjs';

@@ -103,7 +103,7 @@ test('packed Skill payload remains byte-identical to the declared immutable sour
       const relative = packagedPath.slice('skills/archify/'.length);
       const tagged = spawnSync('git', [
         'show',
-        `${DSH_RELEASE_REF}:archify/${relative}`,
+        `${DSH_RELEASE_REF}:skills/archify/${relative}`,
       ], {
         cwd: repoRoot,
         encoding: null,
@@ -118,7 +118,7 @@ test('packed Skill payload remains byte-identical to the declared immutable sour
     }
     const skillPackage = JSON.parse(fs.readFileSync(path.join(skillRoot, 'package.json'), 'utf8'));
     assert.equal(skillPackage.version, release.skillVersion);
-    const sourceManifest = spawnSync('git', ['show', `${DSH_RELEASE_REF}:archify/package.json`], {
+    const sourceManifest = spawnSync('git', ['show', `${DSH_RELEASE_REF}:skills/archify/package.json`], {
       cwd: repoRoot,
       encoding: 'utf8',
     });

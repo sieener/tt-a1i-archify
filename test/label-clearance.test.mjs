@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-label-clearance-'));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 let counter = 0;

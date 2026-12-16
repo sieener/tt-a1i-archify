@@ -13,8 +13,8 @@ import {
   defaultFinalizeReceiptPath,
   defaultFinalizeSummaryPath,
   runFinalize,
-} from '../archify/bin/finalize.mjs';
-import { CAPTURE_VIEWPORTS, VISUAL_CHECK_VIEWPORTS } from '../archify/bin/visual-check.mjs';
+} from '../skills/archify/bin/finalize.mjs';
+import { CAPTURE_VIEWPORTS, VISUAL_CHECK_VIEWPORTS } from '../skills/archify/bin/visual-check.mjs';
 import { bipartiteArchitectureSpec } from './helpers/dense-fixture.mjs';
 
 function workspace(t) {
@@ -924,7 +924,7 @@ test('public deliver and finalize CLI propagate a real workflow viewport warning
   const directory = workspace(t);
   const input = path.join(directory, 'warning.workflow.json');
   const output = path.join(directory, 'warning.html');
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   fs.writeFileSync(input, `${JSON.stringify({
     schema_version: 1,
     diagram_type: 'workflow',
@@ -1246,9 +1246,9 @@ test('public Explainer finalize binds a relative input through a symlinked direc
   const directory = fs.realpathSync(workspace(t));
   const drafts = path.join(directory, 'drafts');
   fs.mkdirSync(drafts);
-  fs.copyFileSync(new URL('../archify/examples/delivery.explainer.json', import.meta.url), path.join(drafts, 'page.json'));
+  fs.copyFileSync(new URL('../skills/archify/examples/delivery.explainer.json', import.meta.url), path.join(drafts, 'page.json'));
   fs.symlinkSync(drafts, path.join(directory, 'linked'), 'junction');
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   const finalized = spawnSync(process.execPath, [
     cli, 'finalize', 'explainer', './linked/page.json', 'page.html', '--quality', 'standard', '--json', '--no-update-notice',
   ], { cwd: directory, encoding: 'utf8', timeout: 30000 });
@@ -1563,7 +1563,7 @@ test('default finalize JSON preserves complete verified workflow repairs', t => 
   const input = path.join(directory, 'shared-endpoint.json');
   const output = path.join(directory, 'shared-endpoint.html');
   const receipt = path.join(directory, 'receipt.json');
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   const source = {
     schema_version: 2,
     diagram_type: 'workflow',
@@ -1613,7 +1613,7 @@ test('default finalize JSON preserves complete verified workflow repairs', t => 
 
 test('runFinalize reads the capture limit from the supplied env, not process.env', { timeout: 180000 }, async (t) => {
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const skillRoot = path.join(here, '..', 'archify');
+  const skillRoot = path.join(here, '..', 'skills', 'archify');
   const cliPath = path.join(skillRoot, 'bin', 'archify.mjs');
   const directory = workspace(t);
   const input = path.join(directory, 'env-capture.architecture.json');

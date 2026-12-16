@@ -6,12 +6,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 
-import { translateMessage } from '../archify/renderers/shared/i18n.mjs';
+import { translateMessage } from '../skills/archify/renderers/shared/i18n.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-semantic-passport-'));
 const chromePath = process.env.ARCHIFY_CHROME ? findChrome() : null;
 

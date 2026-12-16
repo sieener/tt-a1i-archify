@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validatePortablePathSet } from '../../../archify/renderers/shared/portable-path.mjs';
+import { validatePortablePathSet } from '../../../skills/archify/renderers/shared/portable-path.mjs';
 import { spawnCliSync } from './resolve-cli.mjs';
 
 export const integrationRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

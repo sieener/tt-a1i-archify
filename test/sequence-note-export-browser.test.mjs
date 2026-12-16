@@ -5,11 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 
 // Sequence notes explain the messages at the normal reading zoom. Map may
 // hide them, but exports must still carry every line (#676).
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 const LONG_NOTE = 'this note explains the whole retry and backoff policy in a lot of detail so it is very long';
 

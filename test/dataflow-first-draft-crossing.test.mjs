@@ -6,14 +6,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
-import { compileDataflow } from '../archify/renderers/dataflow/dataflow-compiler.mjs';
-import { prepareDiagramBrandMarks } from '../archify/renderers/shared/brand-marks.mjs';
-import { collectAmbiguousCorridors, properSegmentIntersection } from '../archify/renderers/shared/geometry.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
+import { compileDataflow } from '../skills/archify/renderers/dataflow/dataflow-compiler.mjs';
+import { prepareDiagramBrandMarks } from '../skills/archify/renderers/shared/brand-marks.mjs';
+import { collectAmbiguousCorridors, properSegmentIntersection } from '../skills/archify/renderers/shared/geometry.mjs';
 import { failedDiagnostic, renderedArrowheadMasks, showcase } from './helpers/showcase-validation.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const renderer = path.join(skillRoot, 'renderers', 'dataflow', 'render-dataflow.mjs');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const fixture = path.join(__dirname, 'fixtures', 'dataflow-first-draft', 'ml-features.dataflow.json');

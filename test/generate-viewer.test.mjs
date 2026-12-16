@@ -32,21 +32,21 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-viewer-build-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'scripts'));
-  fs.mkdirSync(path.join(root, 'archify/assets'), { recursive: true });
-  fs.mkdirSync(path.join(root, 'archify/renderers/shared'), { recursive: true });
-  const analysisClient = 'archify/modules/code-analysis/overlay/client';
+  fs.mkdirSync(path.join(root, 'skills/archify/assets'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'skills/archify/renderers/shared'), { recursive: true });
+  const analysisClient = 'skills/archify/modules/code-analysis/overlay/client';
   fs.mkdirSync(path.join(root, analysisClient), { recursive: true });
   fs.copyFileSync(path.join(repoRoot, analysisClient, 'entry.css'), path.join(root, analysisClient, 'entry.css'));
-  fs.copyFileSync(path.join(repoRoot, 'archify/renderers/shared/path-semantics.mjs'), path.join(root, 'archify/renderers/shared/path-semantics.mjs'));
+  fs.copyFileSync(path.join(repoRoot, 'skills/archify/renderers/shared/path-semantics.mjs'), path.join(root, 'skills/archify/renderers/shared/path-semantics.mjs'));
   fs.cpSync(path.join(repoRoot, 'viewer'), path.join(root, 'viewer'), { recursive: true });
-  const output = path.join(root, 'archify/assets/template.html');
+  const output = path.join(root, 'skills/archify/assets/template.html');
   fs.copyFileSync(path.join(repoRoot, 'scripts/generate-viewer.mjs'), path.join(root, 'scripts/generate-viewer.mjs'));
   const cssDirectory = path.join(root, 'viewer/css');
   const discoveredCss = fs.readdirSync(cssDirectory).filter(file => file.endsWith('.css'))
     .sort().map(file => `css/${file}`);
   assert.deepEqual(discoveredCss, viewerCssSources,
     `viewer/css must match viewerCssSources; missing=${viewerCssSources.filter(file => !discoveredCss.includes(file)).join(', ') || 'none'}; extra=${discoveredCss.filter(file => !viewerCssSources.includes(file)).join(', ') || 'none'}`);
-  fs.copyFileSync(path.join(repoRoot, 'archify/assets/template.html'), output);
+  fs.copyFileSync(path.join(repoRoot, 'skills/archify/assets/template.html'), output);
   return {
     root, output,
     shell: path.join(root, 'viewer/template.source.html'),
@@ -125,7 +125,7 @@ test('Viewer generation runs through a preserved symlink entry', (t) => {
     cwd: os.tmpdir(), encoding: 'utf8',
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), 'generated archify/assets/template.html');
+  assert.equal(result.stdout.trim(), 'generated skills/archify/assets/template.html');
   assert.deepEqual(fs.readFileSync(f.output), previous);
 });
 
@@ -169,7 +169,7 @@ test('a missing generated template is stale and can be regenerated', (t) => {
 });
 
 test('the story motion runtime is generated from the same authoritative Viewer source',t=>{
-  const f=fixture(t),motion=path.join(f.root,'archify/story/native-motion.js');
+  const f=fixture(t),motion=path.join(f.root,'skills/archify/story/native-motion.js');
   generateViewer({root:f.root});
   assert.deepEqual(fs.readFileSync(motion),fs.readFileSync(f.motion));
   fs.appendFileSync(motion,'\n/* stale */');

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import test from 'node:test';
-import { verifyRepositoryEvidence } from '../archify/renderers/shared/repository-evidence.mjs';
+import { verifyRepositoryEvidence } from '../skills/archify/renderers/shared/repository-evidence.mjs';
 import { fixture, run, git, cli, evidencePayload } from './helpers/repository-evidence-fixture.mjs';
 
 test('directory references verify the pinned tree and link to folders without claiming descendant or line evidence', () => {

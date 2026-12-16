@@ -8,14 +8,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
-import { textUnits } from '../archify/renderers/shared/utils.mjs';
-import { polylineSegments, rectsOverlap, roundedPathSegments, segmentRectClearanceWithin } from '../archify/renderers/shared/geometry.mjs';
-import { drawnPathRectClearance, prepareCrossingPath } from '../archify/renderers/shared/route-crossings.mjs';
-import { bandedLayout, resolveEntityPos } from '../archify/renderers/erd/grid.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
+import { textUnits } from '../skills/archify/renderers/shared/utils.mjs';
+import { polylineSegments, rectsOverlap, roundedPathSegments, segmentRectClearanceWithin } from '../skills/archify/renderers/shared/geometry.mjs';
+import { drawnPathRectClearance, prepareCrossingPath } from '../skills/archify/renderers/shared/route-crossings.mjs';
+import { bandedLayout, resolveEntityPos } from '../skills/archify/renderers/erd/grid.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const renderer = path.join(skillRoot, 'renderers', 'class', 'render-class.mjs');
 const small = JSON.parse(fs.readFileSync(path.join(skillRoot, 'examples', 'payments.class.json'), 'utf8'));
 const large = JSON.parse(fs.readFileSync(path.join(skillRoot, 'examples', 'payment-processors.class.json'), 'utf8'));

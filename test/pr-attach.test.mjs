@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { MAX_ATTACHMENTS, attachPrPack, extractAssetUrls, markdownDestination, parseGhVersion, parsePullRequest, portableAttachmentPath, supportsAttach } from '../archify/pr/attach.mjs';
-import { PACK_END, PACK_START, locatePackBlock, sha256 } from '../archify/pr/markdown.mjs';
+import { MAX_ATTACHMENTS, attachPrPack, extractAssetUrls, markdownDestination, parseGhVersion, parsePullRequest, portableAttachmentPath, supportsAttach } from '../skills/archify/pr/attach.mjs';
+import { PACK_END, PACK_START, locatePackBlock, sha256 } from '../skills/archify/pr/markdown.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
 const PICTURE_LINE = /^<a href="(https:\/\/github\.com\/user-attachments\/assets\/[^"]+)"><picture><source media="\(prefers-color-scheme: dark\)" srcset="(https:\/\/github\.com\/user-attachments\/assets\/[^"]+)"><img alt="[^"]+" src="\1"><\/picture><\/a>$/;
@@ -559,9 +559,9 @@ test('an unchanged-asset refresh restores its original body when the final write
 });
 
 test('a generic story pack built with --platform github passes attach preflight and pins gh lookups to github.com', async () => {
-  const { buildPrPack } = await import('../archify/pr/build.mjs');
+  const { buildPrPack } = await import('../skills/archify/pr/build.mjs');
   const dir = createScratchDirectory(path.join(os.tmpdir(), 'archify-pr-story-platform-'));
-  fs.copyFileSync(path.resolve('archify/examples/payment-platform.tree.json'), path.join(dir, 'tree.json'));
+  fs.copyFileSync(path.resolve('skills/archify/examples/payment-platform.tree.json'), path.join(dir, 'tree.json'));
   const manifestPath = path.join(dir, 'pack.json');
   fs.writeFileSync(manifestPath, JSON.stringify({
     schema_version: 1, kind: 'pr-pack', platform: 'generic', repository: 'acme/checkout',

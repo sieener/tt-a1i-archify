@@ -6,7 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 test('automatic architecture placement honors explicit straight directions on a chain', (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-auto-directed-'));

@@ -9,16 +9,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   createHorizontalRankMapper,
   migrateWorkflowDocument,
-} from '../archify/migrations/workflow-v2.mjs';
+} from '../skills/archify/migrations/workflow-v2.mjs';
 import {
   createMappedWorkflowCandidate,
   intrinsicWorkflow,
   planningWorkflow,
-} from '../archify/renderers/workflow/workflow-migration-geometry.mjs';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
+} from '../skills/archify/renderers/workflow/workflow-migration-geometry.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const fixture = path.join(
   __dirname,

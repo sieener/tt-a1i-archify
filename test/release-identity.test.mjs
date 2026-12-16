@@ -62,9 +62,9 @@ function writeValidDevelopmentFixture(root, overrides = {}) {
     '',
   ].join('\n');
   const files = {
-    'archify/package.json': JSON.stringify({ version }),
-    'archify/package-lock.json': JSON.stringify({ version, packages: { '': { version } } }),
-    'archify/skill-release.json': JSON.stringify({
+    'skills/archify/package.json': JSON.stringify({ version }),
+    'skills/archify/package-lock.json': JSON.stringify({ version, packages: { '': { version } } }),
+    'skills/archify/skill-release.json': JSON.stringify({
       schemaVersion: 1,
       skillId: 'archify',
       channel: 'development',
@@ -73,9 +73,9 @@ function writeValidDevelopmentFixture(root, overrides = {}) {
       updateManifestUrl: 'https://archify.si/skill-updates/archify/stable.json',
     }),
     'docs/skill-updates/archify/stable.json': stableUpdateManifest('2.12.0'),
-    'archify/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
-    'archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
-    'archify/assets/template.html': '<meta name="generator" content="archify 2.13.0-dev.0">',
+    'skills/archify/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
+    'skills/archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
+    'skills/archify/assets/template.html': '<meta name="generator" content="archify 2.13.0-dev.0">',
     'CHANGELOG.md': [
       '# Changelog',
       '',
@@ -127,9 +127,9 @@ function writeValidStableFixture(root, overrides = {}) {
     '',
   ].join('\n');
   const files = {
-    'archify/package.json': JSON.stringify({ version }),
-    'archify/package-lock.json': JSON.stringify({ version, packages: { '': { version } } }),
-    'archify/skill-release.json': JSON.stringify({
+    'skills/archify/package.json': JSON.stringify({ version }),
+    'skills/archify/package-lock.json': JSON.stringify({ version, packages: { '': { version } } }),
+    'skills/archify/skill-release.json': JSON.stringify({
       schemaVersion: 1,
       skillId: 'archify',
       channel: 'stable',
@@ -138,9 +138,9 @@ function writeValidStableFixture(root, overrides = {}) {
       updateManifestUrl: 'https://archify.si/skill-updates/archify/stable.json',
     }),
     'docs/skill-updates/archify/stable.json': stableUpdateManifest(version),
-    'archify/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
-    'archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
-    'archify/assets/template.html': '<meta name="generator" content="archify 2.13.0">',
+    'skills/archify/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
+    'skills/archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.13"\n---\n',
+    'skills/archify/assets/template.html': '<meta name="generator" content="archify 2.13.0">',
     'CHANGELOG.md': [
       '# Changelog',
       '',
@@ -216,7 +216,7 @@ test('the embedded update identity must match the package release exactly', () =
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
   try {
     writeValidDevelopmentFixture(fixture, {
-      'archify/skill-release.json': JSON.stringify({
+      'skills/archify/skill-release.json': JSON.stringify({
         schemaVersion: 1,
         skillId: 'archify',
         channel: 'stable',
@@ -238,7 +238,7 @@ test('the companion PR Skill metadata follows the same package minor identity', 
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
   try {
     writeValidDevelopmentFixture(fixture, {
-      'archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.12"\n---\n',
+      'skills/archify-pr/SKILL.md': '---\nmetadata:\n  version: "2.12"\n---\n',
     });
 
     const result = runCheck(fixture);
@@ -299,7 +299,7 @@ test('package identities reject leading-zero core and prerelease identifiers', (
     const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
     try {
       writeValidDevelopmentFixture(fixture, {
-        'archify/package.json': JSON.stringify({ version }),
+        'skills/archify/package.json': JSON.stringify({ version }),
       });
       const result = runCheck(fixture);
       assert.notEqual(result.status, 0);
@@ -341,7 +341,7 @@ test('the newest stable release is selected by SemVer rather than changelog orde
 test('real Unreleased changes cannot reuse a stable published package identity', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
   try {
-    writeFile(fixture, 'archify/package.json', JSON.stringify({ version: '2.12.0' }));
+    writeFile(fixture, 'skills/archify/package.json', JSON.stringify({ version: '2.12.0' }));
     writeFile(fixture, 'CHANGELOG.md', [
       '# Changelog',
       '',
@@ -365,12 +365,12 @@ test('real Unreleased changes cannot reuse a stable published package identity',
 test('package, lockfile, Skill metadata, escaped Shields badge, and public docs share one development identity', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
   try {
-    writeFile(fixture, 'archify/package.json', JSON.stringify({ version: '2.13.0-dev.0' }));
-    writeFile(fixture, 'archify/package-lock.json', JSON.stringify({
+    writeFile(fixture, 'skills/archify/package.json', JSON.stringify({ version: '2.13.0-dev.0' }));
+    writeFile(fixture, 'skills/archify/package-lock.json', JSON.stringify({
       version: '2.12.0',
       packages: { '': { version: '2.12.0' } },
     }));
-    writeFile(fixture, 'archify/SKILL.md', '---\nmetadata:\n  version: "2.12"\n---\n');
+    writeFile(fixture, 'skills/archify/SKILL.md', '---\nmetadata:\n  version: "2.12"\n---\n');
     writeFile(fixture, 'CHANGELOG.md', [
       '# Changelog',
       '',
@@ -505,7 +505,7 @@ test('renderer template generator carries the complete package prerelease identi
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-release-identity-'));
   try {
     writeValidDevelopmentFixture(fixture, {
-      'archify/assets/template.html': '<meta name="generator" content="archify 2.12.0">',
+      'skills/archify/assets/template.html': '<meta name="generator" content="archify 2.12.0">',
     });
 
     const result = runCheck(fixture);

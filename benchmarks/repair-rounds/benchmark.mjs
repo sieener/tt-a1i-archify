@@ -12,7 +12,7 @@ import { estimateTokens, initialReadingPaths, failureReadingPaths, measureFiles 
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
-const skillRoot = path.join(repoRoot, 'archify');
+const skillRoot = path.join(repoRoot, 'skills', 'archify');
 const archifyCli = path.join(skillRoot, 'bin/archify.mjs');
 const GATE_ORDER = ['validate', 'deliver', 'check', 'browser-check'];
 const LATE_GATES = new Set(['check', 'browser-check']);

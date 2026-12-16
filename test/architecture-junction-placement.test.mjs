@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { normalizeRoutePoints } from '../archify/renderers/shared/geometry.mjs';
+import { normalizeRoutePoints } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
 
 function render(t, cards, links, frame) {
   const dir = mkdtempSync(join(tmpdir(), 'archify-junction-'));

@@ -16,7 +16,7 @@ for (let i = 2; i < process.argv.length; i += 2) {
 }
 assert.ok(options['--out'], 'Pass --out <evidence-directory>.');
 const out = options['--out'];
-const cli = options['--cli'] || path.join(repo, 'archify/bin/archify.mjs');
+const cli = options['--cli'] || path.join(repo, 'skills/archify/bin/archify.mjs');
 const root = options['--root'] || path.join(repo, 'archify');
 fs.mkdirSync(out, { recursive: true });
 

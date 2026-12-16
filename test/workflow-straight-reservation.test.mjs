@@ -5,12 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
-import { labelPoint, segmentIntersectsRect } from '../archify/renderers/shared/geometry.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
+import { labelPoint, segmentIntersectsRect } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = path.join(root, 'test/fixtures/workflow-first-draft/automatic-fanout.workflow.json');
-const cli = path.join(root, 'archify/bin/archify.mjs');
+const cli = path.join(root, 'skills/archify/bin/archify.mjs');
 const load = () => JSON.parse(fs.readFileSync(fixture, 'utf8'));
 const length = points => points.slice(1).reduce((sum, point, index) => (
   sum + Math.hypot(point[0] - points[index][0], point[1] - points[index][1])

@@ -12,11 +12,11 @@ import {
   quarantineRemoveRegularFileBinding,
   releaseRegularFileBinding,
   removeOwnedRegularFile,
-} from '../archify/renderers/shared/atomic-output.mjs';
-import { loadDiagram, writeDiagram } from '../archify/renderers/shared/cli.mjs';
+} from '../skills/archify/renderers/shared/atomic-output.mjs';
+import { loadDiagram, writeDiagram } from '../skills/archify/renderers/shared/cli.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const workflowFixture = path.join(skillRoot, 'examples/agent-tool-call.workflow.json');
 
 function workspace(t, prefix) {

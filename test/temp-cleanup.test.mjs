@@ -3,13 +3,13 @@ import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { createOwnedTempDirectory } from '../archify/renderers/shared/owned-temp-directory.mjs';
+import { createOwnedTempDirectory } from '../skills/archify/renderers/shared/owned-temp-directory.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { ChromeVisualBrowser } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser } from '../skills/archify/bin/visual-check.mjs';
 
 function browserWithChild(kill) {
   const child = new EventEmitter();
@@ -239,7 +239,7 @@ test('relative temp parent stays bound across a cwd change', t => {
   const base = fixture(t);
   fs.mkdirSync(path.join(base, 'temp'));
   fs.mkdirSync(path.join(base, 'other'));
-  const moduleUrl = new URL('../archify/renderers/shared/owned-temp-directory.mjs', import.meta.url).href;
+  const moduleUrl = new URL('../skills/archify/renderers/shared/owned-temp-directory.mjs', import.meta.url).href;
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
     import { createOwnedTempDirectory } from ${JSON.stringify(moduleUrl)};
     import fs from 'node:fs';
@@ -330,8 +330,8 @@ test('validate emits one failed JSON receipt when temporary cleanup is blocked',
       return remove(target, options);
     };
   `);
-  const cli = new URL('../archify/bin/archify.mjs', import.meta.url);
-  const input = new URL('../archify/examples/agent-tool-call.workflow.json', import.meta.url);
+  const cli = new URL('../skills/archify/bin/archify.mjs', import.meta.url);
+  const input = new URL('../skills/archify/examples/agent-tool-call.workflow.json', import.meta.url);
   const result = spawnSync(process.execPath, ['--import', pathToFileURL(preload).href,
     fileURLToPath(cli), 'validate', 'workflow', fileURLToPath(input), '--json'], {
     encoding: 'utf8',

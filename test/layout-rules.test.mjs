@@ -17,11 +17,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { minimumReadableSourceTextPx } from '../archify/renderers/shared/desktop-readability.mjs';
-import { segmentRectClearanceWithin, segmentIntersectsRect } from '../archify/renderers/shared/geometry.mjs';
+import { minimumReadableSourceTextPx } from '../skills/archify/renderers/shared/desktop-readability.mjs';
+import { segmentRectClearanceWithin, segmentIntersectsRect } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-rules-'));
 
 const EXAMPLES = {

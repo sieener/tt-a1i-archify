@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { once } from 'node:events';
 import { test } from 'node:test';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
-import { startAnalysisView } from '../archify/modules/code-analysis/bin/serve.mjs';
-import { runCheck } from '../archify/modules/code-analysis/bin/check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
+import { startAnalysisView } from '../skills/archify/modules/code-analysis/bin/serve.mjs';
+import { runCheck } from '../skills/archify/modules/code-analysis/bin/check.mjs';
 
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 test('Java root build module survives an earlier-sorting source after re-analysis', {

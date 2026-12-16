@@ -5,9 +5,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startPreview } from '../archify/bin/preview.mjs';
+import { startPreview } from '../skills/archify/bin/preview.mjs';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(root, 'bin/archify.mjs');
 const workflow = path.join(root, 'examples/agent-tool-call.workflow.json');
 const architecture = path.join(root, 'examples/web-app.architecture.json');

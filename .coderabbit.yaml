@@ -86,7 +86,7 @@ reviews:
         on new changes and unresolved findings, reusing unaffected evidence with
         its original revision. Reuse maintainer scope decisions and consolidate
         requests already answered rather than repeating them inline.
-    - path: "archify/**"
+    - path: "skills/archify/**"
       instructions: >-
         Trace callers of changed shared code across diagram types and public
         modes. Preserve schema-v1 behavior, explicit authored geometry, standard
@@ -173,7 +173,7 @@ knowledge_base:
       - CONTRIBUTING.md
       - REVIEWING.md
       - .github/PULL_REQUEST_TEMPLATE.md
-      - archify/references/delivery-contract.md
+      - skills/archify/references/delivery-contract.md
   learnings:
     scope: local
   issues:

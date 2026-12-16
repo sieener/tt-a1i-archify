@@ -6,11 +6,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { automaticComponentPositions } from '../archify/renderers/architecture/automatic-placement.mjs';
-import { createArchitectureRouter } from '../archify/renderers/architecture/routing.mjs';
-import { properSegmentIntersection } from '../archify/renderers/shared/geometry.mjs';
+import { automaticComponentPositions } from '../skills/archify/renderers/architecture/automatic-placement.mjs';
+import { createArchitectureRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { properSegmentIntersection } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 function workspace(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-auto-placement-'));

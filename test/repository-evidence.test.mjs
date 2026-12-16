@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { startPreview } from '../archify/bin/preview.mjs';
-import { verifyRepositoryEvidence } from '../archify/renderers/shared/repository-evidence.mjs';
+import { startPreview } from '../skills/archify/bin/preview.mjs';
+import { verifyRepositoryEvidence } from '../skills/archify/renderers/shared/repository-evidence.mjs';
 import { skillRoot, cli, git, fixture, run, evidencePayload } from './helpers/repository-evidence-fixture.mjs';
 
 // Address variants exercise the same real Git verifier. Keep representative

@@ -7,11 +7,11 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { findChrome } from '../archify/bin/visual-check.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
 import { storyMediaBrowserTest } from '../scripts/browser-test-inventory.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const [profile = 'full', ...extra] = process.argv.slice(2);
 assert.ok(['full', 'viewer', 'story'].includes(profile) && !extra.length,
   'Expected one WebM profile: full, viewer or story');

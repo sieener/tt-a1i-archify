@@ -7,12 +7,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compileWaterfall } from '../archify/renderers/waterfall/render-waterfall.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { compileWaterfall } from '../skills/archify/renderers/waterfall/render-waterfall.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const renderer = path.join(skillRoot, 'renderers', 'waterfall', 'render-waterfall.mjs');
 const small = JSON.parse(fs.readFileSync(path.join(skillRoot, 'examples', 'checkout-request.waterfall.json'), 'utf8'));
 const large = JSON.parse(fs.readFileSync(path.join(skillRoot, 'examples', 'example-rebuild.waterfall.json'), 'utf8'));

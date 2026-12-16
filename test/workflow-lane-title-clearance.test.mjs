@@ -5,10 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cli = path.join(root, 'archify/bin/archify.mjs');
+const cli = path.join(root, 'skills/archify/bin/archify.mjs');
 
 function compile(workflow) {
   return compileWorkflow({ workflow, qualityProfile: 'showcase' });

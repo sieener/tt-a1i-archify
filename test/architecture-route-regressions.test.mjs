@@ -5,18 +5,18 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { automaticComponentPositions } from '../archify/renderers/architecture/automatic-placement.mjs';
-import { placeAutomaticLabels } from '../archify/renderers/shared/automatic-labels.mjs';
-import { arrowheadTriangle, maskCoversArrowhead } from '../archify/renderers/shared/arrowhead.mjs';
-import { drawnPathRectClearance, prepareCrossingPath } from '../archify/renderers/shared/route-crossings.mjs';
-import { measuredCrossingPairs, routeSpanMeasures, sharedNeighborCandidates } from '../archify/renderers/architecture/automatic-placement-candidates.mjs';
-import { connectionLabelBoxAt, createArchitectureRouter, parallelRunMeasures } from '../archify/renderers/architecture/routing.mjs';
-import { frameBorderSegments, properSegmentIntersection, rectsOverlap, roundedPath, roundedPathSegments, segmentRectClearance } from '../archify/renderers/shared/geometry.mjs';
+import { automaticComponentPositions } from '../skills/archify/renderers/architecture/automatic-placement.mjs';
+import { placeAutomaticLabels } from '../skills/archify/renderers/shared/automatic-labels.mjs';
+import { arrowheadTriangle, maskCoversArrowhead } from '../skills/archify/renderers/shared/arrowhead.mjs';
+import { drawnPathRectClearance, prepareCrossingPath } from '../skills/archify/renderers/shared/route-crossings.mjs';
+import { measuredCrossingPairs, routeSpanMeasures, sharedNeighborCandidates } from '../skills/archify/renderers/architecture/automatic-placement-candidates.mjs';
+import { connectionLabelBoxAt, createArchitectureRouter, parallelRunMeasures } from '../skills/archify/renderers/architecture/routing.mjs';
+import { frameBorderSegments, properSegmentIntersection, rectsOverlap, roundedPath, roundedPathSegments, segmentRectClearance } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const fixtureUrl = name => new URL(`fixtures/architecture-route-regressions/${name}.json`, import.meta.url);
 const load = name => JSON.parse(readFileSync(fixtureUrl(name), 'utf8'));
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
 
 function measuredLayout(name) {
   const result = spawnSync(process.execPath, [renderer, '--layout-json', fileURLToPath(fixtureUrl(name))], { encoding: 'utf8' });

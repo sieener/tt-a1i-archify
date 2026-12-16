@@ -64,7 +64,7 @@ function preparePackageIndex(indexPath, extraPaths) {
   const env = { ...process.env, GIT_INDEX_FILE: indexPath };
   let result = spawnSync('git', ['read-tree', 'HEAD'], { cwd: repoRoot, env, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
-  result = spawnSync('git', ['rev-parse', 'HEAD:archify/LICENSE'], {
+  result = spawnSync('git', ['rev-parse', 'HEAD:skills/archify/LICENSE'], {
     cwd: repoRoot,
     encoding: 'utf8',
   });
@@ -564,15 +564,15 @@ test('package smoke increments an arbitrary-precision SemVer patch without Numbe
 test('clean package staging rejects non-portable tracked names and entry collisions before copying', () => {
   const cases = [
     {
-      paths: ['archify/portable-gate/CON.txt'],
+      paths: ['skills/archify/portable-gate/CON.txt'],
       code: 'portable-path/windows-reserved-name',
     },
     {
-      paths: ['archify/portable-gate/Docs/one.txt', 'archify/portable-gate/docs/two.txt'],
+      paths: ['skills/archify/portable-gate/Docs/one.txt', 'skills/archify/portable-gate/docs/two.txt'],
       code: 'portable-path/collision',
     },
     {
-      paths: [`archify/portable-gate/${'a'.repeat(256)}`],
+      paths: [`skills/archify/portable-gate/${'a'.repeat(256)}`],
       code: 'portable-path/component-too-long',
     },
   ];
@@ -751,13 +751,13 @@ canonicalZipTest('built archives contain the embedded notifier runtime', () => {
     const listing = spawnSync('unzip', ['-Z1', archive], { encoding: 'utf8' });
     assert.equal(listing.status, 0, `${listing.stdout}\n${listing.stderr}`);
     const entries = new Set(listing.stdout.trim().split('\n'));
-    assert.ok(entries.has('archify/skill-release.json'));
-    assert.ok(entries.has('archify/scripts/check-update.mjs'));
-    assert.ok(entries.has('archify/scripts/delivery-update-child.mjs'));
-    assert.ok(entries.has('archify/bin/delivery-update.mjs'));
-    assert.ok(entries.has('archify/scripts/update-contract.mjs'));
-    assert.ok(entries.has('archify/renderers/shared/atomic-output.mjs'));
-    assert.ok(entries.has('archify/renderers/shared/sidecar-path.mjs'));
+    assert.ok(entries.has('skills/archify/skill-release.json'));
+    assert.ok(entries.has('skills/archify/scripts/check-update.mjs'));
+    assert.ok(entries.has('skills/archify/scripts/delivery-update-child.mjs'));
+    assert.ok(entries.has('skills/archify/bin/delivery-update.mjs'));
+    assert.ok(entries.has('skills/archify/scripts/update-contract.mjs'));
+    assert.ok(entries.has('skills/archify/renderers/shared/atomic-output.mjs'));
+    assert.ok(entries.has('skills/archify/renderers/shared/sidecar-path.mjs'));
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
@@ -765,10 +765,10 @@ canonicalZipTest('built archives contain the embedded notifier runtime', () => {
 
 canonicalZipTest('archive build excludes untracked files and external symlinks from the live working tree', () => {
   const marker = `.package-negative-${process.pid}-${Date.now()}`;
-  const untracked = path.join(repoRoot, 'archify', `${marker}.txt`);
+  const untracked = path.join(repoRoot, 'skills', 'archify', `${marker}.txt`);
   const externalRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-package-external-'));
   const externalTarget = path.join(externalRoot, 'secret.txt');
-  const externalLink = path.join(repoRoot, 'archify', `${marker}.link`);
+  const externalLink = path.join(repoRoot, 'skills', 'archify', `${marker}.link`);
   const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-package-negative-'));
   const archive = path.join(outputRoot, 'archify.zip');
 
@@ -822,19 +822,19 @@ canonicalZipTest('archive build rejects an unmerged index and preserves an exist
       path.join(scripts, 'third-party-notices-contract.mjs'),
     );
     fs.copyFileSync(
-      path.join(repoRoot, 'archify', 'renderers', 'shared', 'portable-path.mjs'),
+      path.join(repoRoot, 'skills', 'archify', 'renderers', 'shared', 'portable-path.mjs'),
       path.join(skill, 'renderers', 'shared', 'portable-path.mjs'),
     );
     fs.copyFileSync(
-      path.join(repoRoot, 'archify', 'renderers', 'shared', 'path-semantics.mjs'),
+      path.join(repoRoot, 'skills', 'archify', 'renderers', 'shared', 'path-semantics.mjs'),
       path.join(skill, 'renderers', 'shared', 'path-semantics.mjs'),
     );
     fs.copyFileSync(
-      path.join(repoRoot, 'archify', 'renderers', 'shared', 'output-path.mjs'),
+      path.join(repoRoot, 'skills', 'archify', 'renderers', 'shared', 'output-path.mjs'),
       path.join(skill, 'renderers', 'shared', 'output-path.mjs'),
     );
     fs.copyFileSync(
-      path.join(repoRoot, 'archify', 'renderers', 'shared', 'atomic-output.mjs'),
+      path.join(repoRoot, 'skills', 'archify', 'renderers', 'shared', 'atomic-output.mjs'),
       path.join(skill, 'renderers', 'shared', 'atomic-output.mjs'),
     );
     fs.writeFileSync(path.join(skill, 'renderers', 'shared', 'generated-validators.mjs'), 'export default {};\n');
@@ -1052,8 +1052,8 @@ test('archive writer records Git index modes from the manifest, not filesystem b
     const build = writeArchive(staged, first, manifest);
     assert.equal(build.status, 0, `${build.stdout}\n${build.stderr}`);
     assert.deepEqual(centralDirectoryModes(first), {
-      'archify/bin/tool.mjs': 0o755,
-      'archify/docs/notes.txt': 0o644,
+      'skills/archify/bin/tool.mjs': 0o755,
+      'skills/archify/docs/notes.txt': 0o644,
     });
 
     // Flip the on-disk bits; the recorded modes must still decide the bytes.
@@ -1589,7 +1589,7 @@ test('archive build hands the recorded Git index modes from the stager to the wr
 });
 
 test('CI tests the declared Node floor plus every maintained current lane', () => {
-  const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archify', 'package.json'), 'utf8'));
+  const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'skills', 'archify', 'package.json'), 'utf8'));
   assert.equal(packageJson.engines?.node, '>=18');
 
   const workflow = fs.readFileSync(path.join(repoRoot, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -1747,10 +1747,10 @@ test('CI and tagged releases keep real Windows paths on both Nodes and detailed 
   assert.match(runner, /normalization-distinct artifacts must receive distinct evidence names/);
   assert.match(runner, /build-zip[.]sh/);
 
-  const stagingSource = fs.readFileSync(path.join(repoRoot, 'archify', 'bin', 'cli', 'staging.mjs'), 'utf8');
-  const previewSource = fs.readFileSync(path.join(repoRoot, 'archify', 'bin', 'preview.mjs'), 'utf8');
+  const stagingSource = fs.readFileSync(path.join(repoRoot, 'skills', 'archify', 'bin', 'cli', 'staging.mjs'), 'utf8');
+  const previewSource = fs.readFileSync(path.join(repoRoot, 'skills', 'archify', 'bin', 'preview.mjs'), 'utf8');
   const visualCheckSource = fs.readFileSync(
-    path.join(repoRoot, 'archify', 'bin', 'visual-check-transaction.mjs'),
+    path.join(repoRoot, 'skills', 'archify', 'bin', 'visual-check-transaction.mjs'),
     'utf8',
   );
   assert.match(stagingSource, /mkdtempSync\(path[.]toNamespacedPath\(prefix\)\)/);

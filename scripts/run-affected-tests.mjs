@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { sameEntry } from '../archify/renderers/shared/path-semantics.mjs';
+import { sameEntry } from '../skills/archify/renderers/shared/path-semantics.mjs';
 import { browserTestFiles, storyMediaBrowserTest } from './browser-test-inventory.mjs';
 import { classifyPaths } from './ci-scope.mjs';
 
@@ -141,7 +141,7 @@ if (process.argv[1] && sameEntry(process.argv[1], fileURLToPath(import.meta.url)
   }
   if (owners.includes('atlas')) {
     run(['--test', ...['atlas', 'client-assets', 'source-panel'].map(name =>
-      `archify/modules/code-analysis/test/${name}.test.mjs`)]);
+      `skills/archify/modules/code-analysis/test/${name}.test.mjs`)]);
   }
   if (owners.includes('package-archive')) run(['--test', 'website/test/skill-distribution.test.mjs']);
   if (files.length) run(['scripts/run-tests.mjs', ...files]);

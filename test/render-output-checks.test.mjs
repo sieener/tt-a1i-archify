@@ -6,12 +6,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compactFinalizeReceipt } from '../archify/bin/finalize.mjs';
-import { parseAttrs, parseHtmlSvgAttrs } from '../archify/renderers/shared/svg-tags.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { compactFinalizeReceipt } from '../skills/archify/bin/finalize.mjs';
+import { parseAttrs, parseHtmlSvgAttrs } from '../skills/archify/renderers/shared/svg-tags.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-output-checks-'));
 const checker = path.join(skillRoot, 'scripts/check-render-output.mjs');
 

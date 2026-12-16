@@ -6,9 +6,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
-import { chartFromData } from '../archify/explainer/charts.mjs';
+import { chartFromData } from '../skills/archify/explainer/charts.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 test('Showcase rejects rounded integers and nonzero underflow in CSV and JSON', () => {
   const csv = cells => 'name,value\n' + cells.map((value, index) => `Row ${index + 1},"${value}"\n`).join('');

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { verifyRepositoryEvidence } from '../archify/renderers/shared/repository-evidence.mjs';
+import { verifyRepositoryEvidence } from '../skills/archify/renderers/shared/repository-evidence.mjs';
 import { fixture, git } from './helpers/repository-evidence-fixture.mjs';
 test('repository evidence rejects annotated tag objects without changing commit identities',t=>{
   const data=fixture();t.after(()=>fs.rmSync(data.root,{recursive:true,force:true}));

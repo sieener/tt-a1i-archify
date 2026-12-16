@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseExplainer} from '../archify/explainer/parse.mjs';
-import {validateExplainer} from '../archify/explainer/validate.mjs';
-import {prepareExplainerDiagrams} from '../archify/explainer/diagrams.mjs';
+import {parseExplainer} from '../skills/archify/explainer/parse.mjs';
+import {validateExplainer} from '../skills/archify/explainer/validate.mjs';
+import {prepareExplainerDiagrams} from '../skills/archify/explainer/diagrams.mjs';
 
 const draft = content => `# Cache choice {#cache-choice}\n\nRead the cache first on the request path.\n\n@source docs title="Fixture facts"\n\n## What follows? {#reasoning}\n\n${content}\n`;
 const parse = value => { const result=parseExplainer(value,{inputPath:'answer.md'}); assert.ok(result.document,JSON.stringify(result.diagnostics));return result; };

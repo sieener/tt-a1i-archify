@@ -75,7 +75,7 @@ for (const lang of ['en', 'zh']) {
     }
     for (const url of links) {
       if (url.origin !== new URL(origin).origin) continue;
-      const relative = decodeURIComponent(url.pathname).replace(new RegExp(`^/${cloudflare ? '' : 'archify/'}`), '');
+      const relative = decodeURIComponent(url.pathname).replace(new RegExp(`^/${cloudflare ? '' : 'skills/archify/'}`), '');
       const target = path.resolve(output, relative || 'index.html');
       assert.ok(target.startsWith(`${output}${path.sep}`), `${lang}: link escapes output ${url.href}`);
       const candidates = [target, `${target}.html`, path.join(target, 'index.html')];

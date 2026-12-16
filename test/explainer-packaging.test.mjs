@@ -28,7 +28,7 @@ test('tracked scratch package runs public explainer without dependencies and mis
   }
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')
     && !key.startsWith('ARCHIFY_UPDATE_') && key !== 'ARCHIFY_EXPLAINER_PREPARED' && key !== 'NODE_PATH'));
-  for (const args of [['init'], ['add', '--force', '--', 'archify', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'LICENSE-MIT', 'NOTICE']]) {
+  for (const args of [['init'], ['add', '--force', '--', 'skills/archify', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'LICENSE-MIT', 'NOTICE']]) {
     const result = spawnSync('git', ['-C', source, ...args], { env, encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
   }

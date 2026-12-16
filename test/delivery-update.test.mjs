@@ -7,11 +7,11 @@ import { spawn, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../archify/scripts/check-update.mjs';
-import { startDeliveryUpdateCheck } from '../archify/bin/delivery-update.mjs';
-import { runFinalize } from '../archify/bin/finalize.mjs';
+import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../skills/archify/scripts/check-update.mjs';
+import { startDeliveryUpdateCheck } from '../skills/archify/bin/delivery-update.mjs';
+import { runFinalize } from '../skills/archify/bin/finalize.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const installed = '2.15.0';
 const available = '2.16.0';
@@ -186,7 +186,7 @@ test('a killed checker holding the cache claim can be followed by a new check', 
   const testFixture = fixture(t);
   const blockedChecker = path.join(testFixture.root, 'blocked-checker.mjs');
   fs.writeFileSync(blockedChecker, `
-    import { checkForUpdate } from ${JSON.stringify(new URL('../archify/scripts/check-update.mjs', import.meta.url).href)};
+    import { checkForUpdate } from ${JSON.stringify(new URL('../skills/archify/scripts/check-update.mjs', import.meta.url).href)};
     await checkForUpdate({
       releasePath: ${JSON.stringify(testFixture.releasePath)},
       cacheDirectory: ${JSON.stringify(testFixture.cacheDirectory)},

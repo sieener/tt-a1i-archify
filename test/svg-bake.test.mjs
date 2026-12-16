@@ -17,13 +17,13 @@ import {
   parseStylesheet,
   resolveThemeVariables,
   substituteVariables,
-} from '../archify/renderers/shared/svg-bake.mjs';
-import { exportOutputPaths, exportSvgArtifacts } from '../archify/renderers/shared/svg-export.mjs';
+} from '../skills/archify/renderers/shared/svg-bake.mjs';
+import { exportOutputPaths, exportSvgArtifacts } from '../skills/archify/renderers/shared/svg-export.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 import { parseXml } from './helpers/xml.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const scratch = createScratchDirectory(path.join(os.tmpdir(), 'archify-svg-bake-'));
 const styles = loadViewerStyles();
@@ -303,7 +303,7 @@ test('export-svg writes theme-named files atomically with a receipt the browser 
 });
 
 test('export-svg preserves drilldown nodes without exporting their HTML navigation', async () => {
-  const { parse: parseSvg } = await import('../archify/story/vendor/html-parser.mjs');
+  const { parse: parseSvg } = await import('../skills/archify/story/vendor/html-parser.mjs');
   const name = 'drilldown-integrations.architecture.json';
   const input = path.join(skillRoot, 'examples', name);
   const canonical = extractCanonicalSvg(renderHtml('architecture', name));

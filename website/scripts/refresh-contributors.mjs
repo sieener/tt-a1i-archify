@@ -27,10 +27,10 @@ const GENERATED = /^(docs\/gallery|docs\/assets|docs\/evidence|docs\/reviews|exa
 export function fileDomain(file) {
   if (/(^|\/)test\//.test(file) || file.startsWith('benchmarks/') || /(check|visual-check|smoke)[^/]*\.mjs$/.test(file)) return 'quality';
   if (/^archify\/(renderers|schemas|delta|migrations)\//.test(file)) return 'renderers';
-  if (file.startsWith('archify/modules/code-analysis')) return 'analysis';
+  if (file.startsWith('skills/archify/modules/code-analysis')) return 'analysis';
   if (/^(viewer|website)\//.test(file) || /^archify\/(assets|story|brand-marks)\//.test(file)) return 'viewer';
-  if (file.startsWith('archify/explainer/')) return 'explainer';
-  if (/^(integrations|archify-pr|community|tools|scripts|\.github)\//.test(file) || file.startsWith('archify/pr/')) return 'integrations';
+  if (file.startsWith('skills/archify/explainer/')) return 'explainer';
+  if (/^(integrations|archify-pr|community|tools|scripts|\.github)\//.test(file) || file.startsWith('skills/archify/pr/')) return 'integrations';
   if (/^(docs|examples)\//.test(file) || /^(README|CHANGELOG|CONTRIBUTING|llms)/.test(file) || /^archify\/(SKILL|references|locales|recipes|examples)/.test(file) || file.endsWith('.md')) return 'docs';
   return 'cli';
 }

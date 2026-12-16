@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { automaticComponentPositions } from '../archify/renderers/architecture/automatic-placement.mjs';
-import { createArchitectureRouter } from '../archify/renderers/architecture/routing.mjs';
-import { properSegmentIntersection, rectsOverlap, segmentIntersectsRect } from '../archify/renderers/shared/geometry.mjs';
+import { automaticComponentPositions } from '../skills/archify/renderers/architecture/automatic-placement.mjs';
+import { createArchitectureRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { properSegmentIntersection, rectsOverlap, segmentIntersectsRect } from '../skills/archify/renderers/shared/geometry.mjs';
 
 function boxes(components, positions) {
   return components.map(({ id, size: [width, height] = [120, 60] }) => {

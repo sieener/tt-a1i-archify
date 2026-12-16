@@ -5,7 +5,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { ChromeVisualBrowser, findChrome } from '../../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../../skills/archify/bin/visual-check.mjs';
 
 const website = fileURLToPath(new URL('../', import.meta.url));
 const enabled = process.env.ARCHIFY_SITE_INTEGRATION === '1';

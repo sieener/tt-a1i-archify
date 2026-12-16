@@ -3,14 +3,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { ChromeVisualBrowser, findChrome, runVisualCheck } from '../archify/bin/visual-check.mjs';
-import { renderDiagramHtml } from '../archify/renderers/shared/cli.mjs';
-import { clearTimelineStems, compileTimeline } from '../archify/renderers/timeline/render-timeline.mjs';
-import { compileTree } from '../archify/renderers/tree/render-tree.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { ChromeVisualBrowser, findChrome, runVisualCheck } from '../skills/archify/bin/visual-check.mjs';
+import { renderDiagramHtml } from '../skills/archify/renderers/shared/cli.mjs';
+import { clearTimelineStems, compileTimeline } from '../skills/archify/renderers/timeline/render-timeline.mjs';
+import { compileTree } from '../skills/archify/renderers/tree/render-tree.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
-const template = fs.readFileSync(new URL('../archify/assets/template.html', import.meta.url), 'utf8');
+const template = fs.readFileSync(new URL('../skills/archify/assets/template.html', import.meta.url), 'utf8');
 const branches = [
   ['onboarding', 'Merchant onboarding', '商戶服務開通', 'review', 'Review merchant identity', '查核申請商戶及實際受益人身分', 'activate', 'Activate live processing', '啟用商戶正式付款服務'],
   ['acceptance', 'Payment acceptance', '付款受理作業', 'authorize', 'Resolve authorization declines', '查明信用卡交易授權失敗原因', 'capture', 'Recover delayed captures', '補登延遲入帳的付款交易'],
@@ -59,7 +59,7 @@ function rendererDirectoryTree() {
   const root = { id: 'node_0', label: 'renderers/', sublabel: 'Source directory' };
   return {
     schema_version: 1, diagram_type: 'tree',
-    meta: { title: 'Source tree of archify/renderers/', quality_profile: 'showcase' },
+    meta: { title: 'Source tree of skills/archify/renderers/', quality_profile: 'showcase' },
     nodes: [root, ...files.flatMap(([directory, file], i) => {
       const id = `node_${2 * i + 1}`;
       return [{ id, label: `${directory}/`, parent: root.id }, { id: `node_${2 * i + 2}`, label: file, parent: id }];
@@ -476,7 +476,7 @@ test('Timeline clears a stem across an empty row', () => {
   [inner, outer].forEach(assertStemInCard);
 });
 
-const releaseTimeline = JSON.parse(fs.readFileSync(new URL('../archify/examples/archify-dev-activity.timeline.json', import.meta.url)));
+const releaseTimeline = JSON.parse(fs.readFileSync(new URL('../skills/archify/examples/archify-dev-activity.timeline.json', import.meta.url)));
 const { layout: releaseLayout, ...automaticReleaseTimeline } = releaseTimeline;
 const timelineDetour = /<polyline\b[^>]*data-timeline-stem/;
 

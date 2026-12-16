@@ -6,11 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { withoutCardRepairs } from '../archify/renderers/shared/diagnostics.mjs';
-import { exportSvgArtifacts } from '../archify/renderers/shared/svg-export.mjs';
+import { withoutCardRepairs } from '../skills/archify/renderers/shared/diagnostics.mjs';
+import { exportSvgArtifacts } from '../skills/archify/renderers/shared/svg-export.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
-const example = fileURLToPath(new URL('../archify/examples/payment-platform.tree.json', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
+const example = fileURLToPath(new URL('../skills/archify/examples/payment-platform.tree.json', import.meta.url));
 const source = fs.readFileSync(example);
 const priorLight = 'previous light SVG';
 const priorDark = 'previous dark SVG';
@@ -183,7 +183,7 @@ test('SVG repair filtering treats quoted operands and pointer tails as literal t
 });
 
 test('export-svg removes card-only remedies from Class and Sequence self-reference error messages', () => withOutput(({ input, output }) => {
-  const payments = JSON.parse(fs.readFileSync(new URL('../archify/examples/payments.class.json', import.meta.url), 'utf8'));
+  const payments = JSON.parse(fs.readFileSync(new URL('../skills/archify/examples/payments.class.json', import.meta.url), 'utf8'));
   payments.relationships.push({ id: 'self', from: 'order_service', to: 'order_service', kind: 'association' });
   fs.writeFileSync(input, JSON.stringify(payments));
   const { status, receipt } = runCli('export-svg', 'class', input, output);

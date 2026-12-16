@@ -10,13 +10,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
-import { nodeLabelLayout } from '../archify/renderers/shared/text-fit.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
-import { SOURCE_BADGE_FOOTPRINT } from '../archify/renderers/shared/utils.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
+import { nodeLabelLayout } from '../skills/archify/renderers/shared/text-fit.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
+import { SOURCE_BADGE_FOOTPRINT } from '../skills/archify/renderers/shared/utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-lifecycle-'));
 process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
 
@@ -850,7 +850,7 @@ test('long transition notes are identified in width and placement diagnostics wi
 });
 
 test('an inherently too-wide lifecycle reports its budget and bounded spacing advice', () => {
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   const fixture = fileURLToPath(new URL('./fixtures/lifecycle-crowded-wide.json', import.meta.url));
   const result = spawnSync(process.execPath, [cli, 'validate', 'lifecycle', fixture, '--json'], { encoding: 'utf8' });
   assert.notEqual(result.status, 0);

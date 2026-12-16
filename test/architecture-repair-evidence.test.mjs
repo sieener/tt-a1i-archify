@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(root, 'bin/archify.mjs');
 const renderer = path.join(root, 'renderers/architecture/render-architecture.mjs');
 function setup(t, positions, viewBox = [600, 420]) {

@@ -12,8 +12,8 @@ import {
   removeOwnedRegularFile,
   verifyAtomicOutput,
   verifyRegularFileBinding,
-} from '../archify/renderers/shared/atomic-output.mjs';
-import { containedBy, sameLocation } from '../archify/renderers/shared/path-semantics.mjs';
+} from '../skills/archify/renderers/shared/atomic-output.mjs';
+import { containedBy, sameLocation } from '../skills/archify/renderers/shared/path-semantics.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sourceRoot = path.resolve(__dirname, '../docs/assets');

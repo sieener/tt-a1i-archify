@@ -13,11 +13,11 @@ import {
   compareArchitecture,
   renderArchitectureDeltaHtml,
   validateArchitectureDeltaHtml,
-} from '../archify/delta/architecture-delta.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
+} from '../skills/archify/delta/architecture-delta.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const baseFixture = path.join(skillRoot, 'examples/checkout-platform.base.architecture.json');
 const headFixture = path.join(skillRoot, 'examples/checkout-platform.head.architecture.json');

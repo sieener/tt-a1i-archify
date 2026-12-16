@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRenderOutputHtml } from '../../archify/scripts/check-render-output.mjs';
-import { applyRepairChanges } from '../../archify/renderers/shared/reference-repair.mjs';
+import { checkRenderOutputHtml } from '../../skills/archify/scripts/check-render-output.mjs';
+import { applyRepairChanges } from '../../skills/archify/renderers/shared/reference-repair.mjs';
 
-const cli = fileURLToPath(new URL('../../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../skills/archify/bin/archify.mjs', import.meta.url));
 
 export function diagramCheck(t, type) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-scene-repairs-'));

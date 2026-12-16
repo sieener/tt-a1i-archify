@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { renderSequence } from '../archify/renderers/sequence/render-sequence.mjs';
+import { renderSequence } from '../skills/archify/renderers/sequence/render-sequence.mjs';
 import { applyVerifiedRepair, diagramCheck } from './helpers/scene-repairs.mjs';
 import { failedDiagnostic, showcase } from './helpers/showcase-validation.mjs';
 

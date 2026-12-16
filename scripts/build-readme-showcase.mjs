@@ -7,9 +7,9 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PipeCdp, stopChromeProcess } from '../archify/bin/visual-check-browser.mjs';
-import { sameEntry } from '../archify/renderers/shared/path-semantics.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { PipeCdp, stopChromeProcess } from '../skills/archify/bin/visual-check-browser.mjs';
+import { sameEntry } from '../skills/archify/renderers/shared/path-semantics.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');

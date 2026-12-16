@@ -7,11 +7,11 @@ import { once } from 'node:events';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
-import { buildOverlay } from '../archify/modules/code-analysis/overlay/inject.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
+import { buildOverlay } from '../skills/archify/modules/code-analysis/overlay/inject.mjs';
 
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 test('prepared workbench localizes, copies first-screen evidence, keeps comparison honest and preserves narrow canvas access', {
   skip: chrome ? false : 'Set ARCHIFY_CHROME to run the real-browser workbench contract.',

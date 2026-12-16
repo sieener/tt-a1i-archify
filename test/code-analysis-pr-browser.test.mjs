@@ -6,8 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
-import { analyzeRepository } from '../archify/modules/code-analysis/overlay/page.mjs';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { analyzeRepository } from '../skills/archify/modules/code-analysis/overlay/page.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 const chrome=process.env.ARCHIFY_CHROME?findChrome():null;
 
 async function closeBrowser(browser) {
@@ -155,7 +155,7 @@ async function checkPinnedFiles(t, diagram) {
         components: [{ id: 'app', type: 'backend', label: 'App', pos: [40, 40], size: [170, 64] }],
         connections: [],
       }));
-      const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+      const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
       const rendered = spawnSync(process.execPath, [cli, 'render', 'architecture', ir, html], { encoding: 'utf8' });
       assert.equal(rendered.status, 0, rendered.stdout + rendered.stderr);
       authored = { ir, html, openAnalysis: true };

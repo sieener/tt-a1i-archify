@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 import {
   sameLocation,
   sidecarNamespaceComponentKey,
-} from '../archify/renderers/shared/path-semantics.mjs';
-import { checkForUpdate } from '../archify/scripts/check-update.mjs';
+} from '../skills/archify/renderers/shared/path-semantics.mjs';
+import { checkForUpdate } from '../skills/archify/scripts/check-update.mjs';
 import { stageCleanSkill } from './stage-clean-skill.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const skillRoot = path.join(repoRoot, 'archify');
+const skillRoot = path.join(repoRoot, 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const options = process.argv.slice(2);
 const profiles = ['--smoke', '--controlled', '--contracts-1', '--contracts-2', '--portability'];
@@ -264,7 +264,7 @@ async function runControlledWindowsPathE2E() {
       revision: revision.stdout.trim(),
     };
     evidenceDiagram.components[0].sources = [{
-      path: 'archify/bin/archify.mjs',
+      path: 'skills/archify/bin/archify.mjs',
       line: 1,
       label: 'CLI entry point',
     }];
@@ -498,7 +498,7 @@ async function runControlledWindowsPathE2E() {
     )));
 
     const previewOutput = path.win32.join(ordinaryLongDirectory, `${token}-preview.html`);
-    const { startPreview } = await import('../archify/bin/preview.mjs');
+    const { startPreview } = await import('../skills/archify/bin/preview.mjs');
     preview = await startPreview({
       type: 'architecture',
       input: architectureInput,

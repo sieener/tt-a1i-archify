@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { sameLocation } from '../archify/renderers/shared/path-semantics.mjs';
+import { sameLocation } from '../skills/archify/renderers/shared/path-semantics.mjs';
 
 const help = `Usage: node scripts/integrate-pr-zip.mjs --base <ref> --expect-head <sha> --expect-base <sha> [--apply]
 

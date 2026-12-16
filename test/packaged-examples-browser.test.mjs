@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ChromeVisualBrowser, findChrome, runVisualCheck } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome, runVisualCheck } from '../skills/archify/bin/visual-check.mjs';
 import { isolatedVisualBrowser } from './helpers/isolated-visual-browser.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const chromePath = process.env.ARCHIFY_CHROME ? findChrome() : null;
 // The Skill ships example JSON only; `archify examples` renders this HTML on demand.
 const examplesRoot = path.join(skillRoot, '..', 'examples');

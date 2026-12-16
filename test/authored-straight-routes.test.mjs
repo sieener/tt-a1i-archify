@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepareExplainerDiagrams } from '../archify/explainer/diagrams.mjs';
+import { prepareExplainerDiagrams } from '../skills/archify/explainer/diagrams.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-straight-routes-'));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 const common = { schema_version: 1, meta: { title: 'Direct handoff', quality_profile: 'standard' } };

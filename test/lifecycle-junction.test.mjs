@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { collectAmbiguousCorridors, collectArrowheadCollisions } from '../archify/renderers/shared/geometry.mjs';
+import { collectAmbiguousCorridors, collectArrowheadCollisions } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const skillRoot = fileURLToPath(new URL('../archify/', import.meta.url));
+const skillRoot = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const state = (id, type = 'active') => ({ id, type, label: id });
 const bus = {
   schema_version: 3, diagram_type: 'lifecycle',

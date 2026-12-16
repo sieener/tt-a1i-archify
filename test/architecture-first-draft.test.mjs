@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 import { failedDiagnostic, showcase } from './helpers/showcase-validation.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const fixtures = path.join(skillRoot, '..', 'test', 'fixtures/architecture-first-draft');
 

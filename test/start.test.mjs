@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 test('unified start documents standalone output and rejects a map without architecture input', () => {
   const help = spawnSync(process.execPath, [cli, 'start', '--help'], { encoding: 'utf8' });
   assert.equal(help.status, 0);

@@ -6,13 +6,13 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { connectionLabelBoxAt } from '../archify/renderers/architecture/routing.mjs';
-import { frameBorderSegments, roundedPathSegments, segmentRectClearance } from '../archify/renderers/shared/geometry.mjs';
-import { drawnPathRectClearance, prepareCrossingPath } from '../archify/renderers/shared/route-crossings.mjs';
+import { connectionLabelBoxAt } from '../skills/archify/renderers/architecture/routing.mjs';
+import { frameBorderSegments, roundedPathSegments, segmentRectClearance } from '../skills/archify/renderers/shared/geometry.mjs';
+import { drawnPathRectClearance, prepareCrossingPath } from '../skills/archify/renderers/shared/route-crossings.mjs';
 
 const fixtures = new URL('fixtures/architecture-frame-recovery/', import.meta.url);
 const cases = JSON.parse(readFileSync(new URL('cases.json', fixtures), 'utf8'));
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 for (const [name, { file, passes, diagnostic, round5Svg, round8Svg, round11Svg, cleanArtifact, routeLengthLimits, straightConnections }] of Object.entries(cases)) {
   test(`frame recovery preserves the validated layout for ${name}`, t => {

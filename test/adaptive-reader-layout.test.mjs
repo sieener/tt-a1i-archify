@@ -14,10 +14,10 @@ import {
   MIN_PROJECTED_NODE_TEXT_PX,
   minimumReadableSourceTextPx,
   projectedNodeTextPx,
-} from '../archify/renderers/shared/desktop-readability.mjs';
+} from '../skills/archify/renderers/shared/desktop-readability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const template = fs.readFileSync(path.join(skillRoot, 'assets', 'template.html'), 'utf8');
 const skill = fs.readFileSync(path.join(skillRoot, 'references/authoring-defaults.md'), 'utf8');
 test('desktop readability budget matches the minimum adaptive reader at 1440 by 900', () => {

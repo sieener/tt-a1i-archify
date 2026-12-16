@@ -5,7 +5,7 @@ import path from 'node:path';
 import { once } from 'node:events';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 import { driftFixture } from './helpers/code-analysis-drift-fixture.mjs';
 
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;

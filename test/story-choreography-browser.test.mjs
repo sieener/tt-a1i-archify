@@ -5,15 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { findChrome } from '../archify/bin/visual-check.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
 import { desktopBrowser } from './helpers/desktop-browser.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
-import { normalizeChoreographySpec } from '../archify/story/choreography-plan.mjs';
-import { createCompiledStoryTheme } from '../archify/story/story-svg.mjs';
-import { BAKE_PRESETS, BAKE_THEMES, bakeSvg, compileColorMix, extractCanonicalSvg, loadViewerStyles, resolveThemeVariables } from '../archify/story/svg-bake.mjs';
+import { normalizeChoreographySpec } from '../skills/archify/story/choreography-plan.mjs';
+import { createCompiledStoryTheme } from '../skills/archify/story/story-svg.mjs';
+import { BAKE_PRESETS, BAKE_THEMES, bakeSvg, compileColorMix, extractCanonicalSvg, loadViewerStyles, resolveThemeVariables } from '../skills/archify/story/svg-bake.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 

@@ -49,7 +49,7 @@ test('stable release gate binds manifest tag, tree, and final archive digest', (
     writeJson(path.join(fixture, 'archify', 'package.json'), { version: '3.0.0' });
     fs.writeFileSync(path.join(fixture, 'archify', 'SKILL.md'), 'stable fixture\n');
     assert.equal(git(fixture, ['init']).status, 0);
-    assert.equal(git(fixture, ['add', 'archify']).status, 0);
+    assert.equal(git(fixture, ['add', 'skills/archify']).status, 0);
     assert.equal(git(fixture, [
       '-c', 'user.name=Archify Test',
       '-c', 'user.email=archify@example.invalid',
@@ -153,7 +153,7 @@ test('stable release gate binds manifest tag, tree, and final archive digest', (
     });
     const treeMismatch = runCheck(fixture, archive);
     assert.notEqual(treeMismatch.status, 0);
-    assert.match(treeMismatch.stderr, /treeSha .* does not match HEAD:archify/);
+    assert.match(treeMismatch.stderr, /treeSha .* does not match HEAD:skills/archify/);
 
     writeJson(manifestPath, manifest);
     assert.equal(git(fixture, ['tag', '-d', 'v3.0.0']).status, 0);

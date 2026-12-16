@@ -6,9 +6,9 @@ import path from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import vm from 'node:vm';
-import {scanStory,buildStory,draftStory} from '../archify/story/tool.mjs';
-import {compileBrief,draftBrief} from '../archify/story/story-plan.mjs';
-import {writeStoryOutput,rollbackStoryOutput} from '../archify/story/output.mjs';
+import {scanStory,buildStory,draftStory} from '../skills/archify/story/tool.mjs';
+import {compileBrief,draftBrief} from '../skills/archify/story/story-plan.mjs';
+import {writeStoryOutput,rollbackStoryOutput} from '../skills/archify/story/output.mjs';
 import {fixture as repositoryFixture} from './helpers/repository-evidence-fixture.mjs';
 import {createScratchDirectory} from './helpers/scratch-directory.mjs';
 

@@ -51,7 +51,7 @@ test('distributed ZIP carries the same valid Skill frontmatter as source', (t) =
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-frontmatter-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   extractArchive(tmp);
-  const source = fs.readFileSync(path.join(repoRoot, 'archify', 'SKILL.md'), 'utf8');
+  const source = fs.readFileSync(path.join(repoRoot, 'skills', 'archify', 'SKILL.md'), 'utf8');
   const packaged = fs.readFileSync(path.join(tmp, 'archify', 'SKILL.md'), 'utf8');
   assert.equal(packaged, source, 'rebuild archify.zip when Skill instructions change');
   assert.deepEqual(metadata(packaged), metadata(source));
@@ -70,7 +70,7 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
   // Use the repository's tracked-file stager: no node_modules, local Skills,
   // symlinks, or other developer files enter the installation source.
   stageCleanSkill({ repoRoot, destination: path.join(source, 'archify') });
-  fs.cpSync(path.join(repoRoot, 'archify-pr'), path.join(source, 'archify-pr'), { recursive: true });
+  fs.cpSync(path.join(repoRoot, 'skills', 'archify-pr'), path.join(source, 'archify-pr'), { recursive: true });
   for (const internal of fs.readdirSync(path.join(repoRoot, '.agents', 'skills'))) {
     const skill = path.join('.agents', 'skills', internal, 'SKILL.md');
     fs.mkdirSync(path.dirname(path.join(source, skill)), { recursive: true });
@@ -225,7 +225,7 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
     assert.equal(fs.existsSync(path.join(installed, 'bin', 'archify-pr.mjs')), true);
     assert.equal(fs.existsSync(path.join(installed, 'references', 'pr-workflow.md')), true);
   });
-  await t.test('companion alone fails closed with archify-pr/core-skill-missing', () => {
+  await t.test('companion alone fails closed with skills/archify-pr/core-skill-missing', () => {
     const cwd = createTarget('no-core');
     install(source, ['--skill', 'archify-pr'], cwd);
     const json = runWrapper(cwd, 'archify-pr', ['doctor', '--json']);
@@ -234,8 +234,8 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
     assert.equal(receipt.schemaVersion, 1);
     assert.equal(receipt.ok, false);
     assert.equal(receipt.command, 'archify-pr');
-    assert.equal(receipt.diagnostics[0].code, 'archify-pr/core-skill-missing');
-    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /npx -y skills add tt-a1i\/archify --skill archify/);
+    assert.equal(receipt.diagnostics[0].code, 'skills/archify-pr/core-skill-missing');
+    assert.match(receipt.diagnostics[0].supportedFixes.join('\n'), /npx -y skills add tt-a1i\/archify --skill skills/archify/);
     assert.deepEqual(installedNames(cwd), ['archify-pr']);
     const text = runWrapper(cwd, 'archify-pr', ['doctor']);
     assert.notEqual(text.status, 0);
@@ -245,9 +245,9 @@ test('real Skills CLI keeps source and ZIP installs scoped to the requested Skil
       ARCHIFY_BIN: path.join(cwd, 'missing-archify.mjs'),
     });
     assert.notEqual(badBin.status, 0);
-    assert.equal(JSON.parse(badBin.stdout).diagnostics[0].code, 'archify-pr/core-skill-missing');
+    assert.equal(JSON.parse(badBin.stdout).diagnostics[0].code, 'skills/archify-pr/core-skill-missing');
     const explicitBin = runWrapper(cwd, 'archify-pr', ['--help'], {
-      ARCHIFY_BIN: path.join(repoRoot, 'archify', 'bin', 'archify.mjs'),
+      ARCHIFY_BIN: path.join(repoRoot, 'skills', 'archify', 'bin', 'archify.mjs'),
     });
     assert.equal(explicitBin.status, 0, explicitBin.stderr);
     assert.match(explicitBin.stdout, /Usage:/);

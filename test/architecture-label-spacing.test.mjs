@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
 const longLabel = 'objectStore + retentionDays';
 
 function automaticDiagram(links, width = 120) {

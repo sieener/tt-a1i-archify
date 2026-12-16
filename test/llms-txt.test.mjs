@@ -34,7 +34,7 @@ function withoutDetails(markdown) {
 }
 
 test('llms.txt states the package version and the bounded install', () => {
-  const version = JSON.parse(read('archify/package.json')).version;
+  const version = JSON.parse(read('skills/archify/package.json')).version;
   const root = read('llms.txt');
   const site = read('docs/llms.txt');
   assert.equal(site, root);

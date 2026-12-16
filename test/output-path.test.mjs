@@ -5,12 +5,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startPreview } from '../archify/bin/preview.mjs';
-import { loadDiagram, writeDiagram } from '../archify/renderers/shared/cli.mjs';
-import { pathsAlias } from '../archify/renderers/shared/output-path.mjs';
+import { startPreview } from '../skills/archify/bin/preview.mjs';
+import { loadDiagram, writeDiagram } from '../skills/archify/renderers/shared/cli.mjs';
+import { pathsAlias } from '../skills/archify/renderers/shared/output-path.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const workflowFixture = path.join(skillRoot, 'examples/agent-tool-call.workflow.json');
 const baseFixture = path.join(skillRoot, 'examples/checkout-platform.base.architecture.json');

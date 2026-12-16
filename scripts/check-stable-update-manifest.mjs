@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { validateStableUpdateManifest } from '../archify/scripts/update-contract.mjs';
+import { validateStableUpdateManifest } from '../skills/archify/scripts/update-contract.mjs';
 
 const scriptRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -42,10 +42,10 @@ if (sourceRef !== 'HEAD' && sourceRef !== tag) {
   fail(`--source-ref must be HEAD or the exact release tag ${JSON.stringify(tag)}; found ${JSON.stringify(sourceRef)}.`);
 }
 
-const packageJson = readJson('archify/package.json');
+const packageJson = readJson('skills/archify/package.json');
 const manifest = readJson('docs/skill-updates/archify/stable.json');
 if (version && sourceRef === 'HEAD' && packageJson?.version !== version) {
-  fail(`archify/package.json ${packageJson?.version || '(missing)'} does not match ${tag}.`);
+  fail(`skills/archify/package.json ${packageJson?.version || '(missing)'} does not match ${tag}.`);
 }
 
 if (version) {

@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyRepositoryEvidence } from '../archify/renderers/shared/repository-evidence.mjs';
+import { verifyRepositoryEvidence } from '../skills/archify/renderers/shared/repository-evidence.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const repoRoot = path.resolve(skillRoot, '..');
 const sourcePath = path.join(repoRoot, 'docs', 'cases', 'mco-runtime.architecture.json');
 const artifactPath = path.join(repoRoot, 'docs', 'cases', 'mco-runtime.architecture.html');

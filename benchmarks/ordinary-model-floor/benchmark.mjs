@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
-const archifyCli = path.join(repoRoot, 'archify/bin/archify.mjs');
+const archifyCli = path.join(repoRoot, 'skills/archify/bin/archify.mjs');
 const COLLECTIONS = {
   architecture: { nodes: 'components', relationships: 'connections' },
   workflow: { nodes: 'nodes', relationships: 'edges' },
@@ -226,7 +226,7 @@ function validateCandidate(benchmarkCase, candidateFile) {
     benchmarkCase.quality_profile || 'showcase',
     '--json',
   ], {
-    cwd: path.join(repoRoot, 'archify'),
+    cwd: path.join(repoRoot, 'skills', 'archify'),
     encoding: 'utf8',
   });
   const receipt = JSON.parse(validated.stdout);

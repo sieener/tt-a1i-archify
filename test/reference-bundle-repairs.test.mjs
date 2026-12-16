@@ -3,23 +3,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
-import { compileDataflow } from '../archify/renderers/dataflow/dataflow-compiler.mjs';
-import { renderSequence } from '../archify/renderers/sequence/render-sequence.mjs';
-import { compileTimeline } from '../archify/renderers/timeline/render-timeline.mjs';
-import { compileTree } from '../archify/renderers/tree/render-tree.mjs';
-import { compileWaterfall } from '../archify/renderers/waterfall/render-waterfall.mjs';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
-import { renderDiagramHtml } from '../archify/renderers/shared/cli.mjs';
-import { withIsolatedDiagnosticRecording } from '../archify/renderers/shared/diagnostics.mjs';
-import { addReferenceBundles, applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
-import { validateSchema } from '../archify/renderers/shared/validator.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
+import { compileDataflow } from '../skills/archify/renderers/dataflow/dataflow-compiler.mjs';
+import { renderSequence } from '../skills/archify/renderers/sequence/render-sequence.mjs';
+import { compileTimeline } from '../skills/archify/renderers/timeline/render-timeline.mjs';
+import { compileTree } from '../skills/archify/renderers/tree/render-tree.mjs';
+import { compileWaterfall } from '../skills/archify/renderers/waterfall/render-waterfall.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
+import { renderDiagramHtml } from '../skills/archify/renderers/shared/cli.mjs';
+import { withIsolatedDiagnosticRecording } from '../skills/archify/renderers/shared/diagnostics.mjs';
+import { addReferenceBundles, applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
+import { validateSchema } from '../skills/archify/renderers/shared/validator.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 import { validateWithCli } from './helpers/showcase-validation.mjs';
 
 const bundle = 'optional-reference-bundle';
 const qualityProfile = 'showcase';
-const template = fs.readFileSync(new URL('../archify/assets/template.html', import.meta.url), 'utf8');
+const template = fs.readFileSync(new URL('../skills/archify/assets/template.html', import.meta.url), 'utf8');
 
 const cases = {
   'web-app.architecture': { '/boundaries/1/wraps/1': 'aip', '/connections/0/to': 'cnd', '/connections/4/to': 'aip' },
@@ -38,7 +38,7 @@ const cases = {
 };
 
 function fixture(name) {
-  const doc = JSON.parse(fs.readFileSync(new URL(`../archify/examples/${name}.json`, import.meta.url), 'utf8'));
+  const doc = JSON.parse(fs.readFileSync(new URL(`../skills/archify/examples/${name}.json`, import.meta.url), 'utf8'));
   if (doc.diagram_type === 'waterfall') {
     doc.spans.push({ id: 'provider', name: 'Acquire authorization', start: 460, duration: 300, parent: 'payment' });
   }

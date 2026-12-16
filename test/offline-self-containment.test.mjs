@@ -7,9 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertFontCss, assertOfflineArtifact, inspectDocuments } from './helpers/offline-fonts.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const repoRoot = path.resolve(skillRoot, '..');
-import { softwareNotices, softwareNoticesHtml } from '../archify/renderers/shared/software-notices.mjs';
+import { softwareNotices, softwareNoticesHtml } from '../skills/archify/renderers/shared/software-notices.mjs';
 
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const template = fs.readFileSync(path.join(skillRoot, 'assets/template.html'), 'utf8');

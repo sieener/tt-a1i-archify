@@ -5,11 +5,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rectsOverlap, segmentRectClearanceWithin } from '../archify/renderers/shared/geometry.mjs';
+import { rectsOverlap, segmentRectClearanceWithin } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cli = path.join(root, 'archify/bin/archify.mjs');
-const renderer = path.join(root, 'archify/renderers/erd/render-erd.mjs');
+const cli = path.join(root, 'skills/archify/bin/archify.mjs');
+const renderer = path.join(root, 'skills/archify/renderers/erd/render-erd.mjs');
 const rows = count => Array.from({ length: count }, (_, index) => ({ name: `field_${index}`, type: 'TEXT' }));
 
 function fixture(quality = 'standard') {

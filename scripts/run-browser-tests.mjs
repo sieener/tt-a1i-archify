@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findChrome } from '../archify/bin/visual-check.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
 import { testRunnerOptions } from './test-runner-options.mjs';
 
 import { browserTestFiles, storyMediaBrowserTest } from './browser-test-inventory.mjs';

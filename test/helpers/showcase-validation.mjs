@@ -5,15 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFragment } from 'parse5';
-import { arrowheadForPath, fixedArrowheadScales, maskCoversArrowhead } from '../../archify/renderers/shared/arrowhead.mjs';
-import { loadDiagram, renderDiagramHtml } from '../../archify/renderers/shared/cli.mjs';
-import { withIsolatedDiagnosticRecording } from '../../archify/renderers/shared/diagnostics.mjs';
-import { localeDiagnostics, withScopedLocale } from '../../archify/renderers/shared/i18n.mjs';
-import { analyzeSvgPath } from '../../archify/renderers/shared/svg-path-analysis.mjs';
+import { arrowheadForPath, fixedArrowheadScales, maskCoversArrowhead } from '../../skills/archify/renderers/shared/arrowhead.mjs';
+import { loadDiagram, renderDiagramHtml } from '../../skills/archify/renderers/shared/cli.mjs';
+import { withIsolatedDiagnosticRecording } from '../../skills/archify/renderers/shared/diagnostics.mjs';
+import { localeDiagnostics, withScopedLocale } from '../../skills/archify/renderers/shared/i18n.mjs';
+import { analyzeSvgPath } from '../../skills/archify/renderers/shared/svg-path-analysis.mjs';
 import { createScratchDirectory } from './scratch-directory.mjs';
-import { checkRenderOutputHtml } from '../../archify/scripts/check-render-output.mjs';
+import { checkRenderOutputHtml } from '../../skills/archify/scripts/check-render-output.mjs';
 
-const cli = fileURLToPath(new URL('../../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../skills/archify/bin/archify.mjs', import.meta.url));
 
 export function validateWithCli(type, input, directory, quality) {
   const result = spawnSync(process.execPath,

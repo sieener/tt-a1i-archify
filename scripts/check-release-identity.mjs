@@ -11,7 +11,7 @@ import {
   parseSemver,
   validateLocalRelease,
   validateStableUpdateManifest,
-} from '../archify/scripts/update-contract.mjs';
+} from '../skills/archify/scripts/update-contract.mjs';
 
 const scriptRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rootFlag = process.argv.indexOf('--root');
@@ -50,7 +50,7 @@ function checkSkillRelease(value, version, isDevelopment) {
   } catch {
     // Report the repository-specific cross-artifact requirement below.
   }
-  fail(`archify/skill-release.json must identify archify ${version} as ${expectedChannel}, use the official repository, and pin the trusted update manifest URL.`);
+  fail(`skills/archify/skill-release.json must identify archify ${version} as ${expectedChannel}, use the official repository, and pin the trusted update manifest URL.`);
 }
 
 function checkStableUpdateManifest(value, expectedVersion, previousVersion, packageVersion, isDevelopment) {
@@ -156,7 +156,7 @@ function checkRoadmap(relativePath, source, version, isDevelopment) {
   }
 }
 
-const packageJson = readJson('archify/package.json');
+const packageJson = readJson('skills/archify/package.json');
 const changelog = read('CHANGELOG.md');
 const unreleasedStart = changelog.search(/^## \[Unreleased\][^\n]*(?:\n|$)/m);
 const afterUnreleased = unreleasedStart === -1
@@ -204,7 +204,7 @@ if (hasSupportedVersion && hasRealUnreleasedChanges) {
 }
 
 if (hasSupportedVersion) {
-  checkSkillRelease(readJson('archify/skill-release.json'), version, isDevelopment);
+  checkSkillRelease(readJson('skills/archify/skill-release.json'), version, isDevelopment);
   checkStableUpdateManifest(
     readJson('docs/skill-updates/archify/stable.json'),
     newestStableLabel,
@@ -213,21 +213,21 @@ if (hasSupportedVersion) {
     isDevelopment,
   );
 
-  const lock = readJson('archify/package-lock.json');
+  const lock = readJson('skills/archify/package-lock.json');
   if (lock.version !== version || lock.packages?.['']?.version !== version) {
-    fail(`archify/package-lock.json must match ${version} at the root and packages[""].`);
+    fail(`skills/archify/package-lock.json must match ${version} at the root and packages[""].`);
   }
 
-  const skill = read('archify/SKILL.md');
+  const skill = read('skills/archify/SKILL.md');
   const skillVersion = skill.match(/^\s*version:\s*["']?([^"'\s]+)["']?\s*$/m)?.[1];
   const expectedSkillVersion = `${parsedVersion.core[0]}.${parsedVersion.core[1]}`;
   if (skillVersion !== expectedSkillVersion) {
-    fail(`archify/SKILL.md metadata version ${skillVersion || '(missing)'} must map to package ${version} as ${expectedSkillVersion}.`);
+    fail(`skills/archify/SKILL.md metadata version ${skillVersion || '(missing)'} must map to package ${version} as ${expectedSkillVersion}.`);
   }
 
   // The companion PR Skill is optional in reduced checkouts, but when it ships
   // it must track the same minor identity as the core Skill.
-  const companionSkillPath = 'archify-pr/SKILL.md';
+  const companionSkillPath = 'skills/archify-pr/SKILL.md';
   if (fs.existsSync(path.join(repoRoot, companionSkillPath))) {
     const companionVersion = read(companionSkillPath)
       .match(/^\s*version:\s*["']?([^"'\s]+)["']?\s*$/m)?.[1];
@@ -236,11 +236,11 @@ if (hasSupportedVersion) {
     }
   }
 
-  const rendererTemplate = read('archify/assets/template.html');
+  const rendererTemplate = read('skills/archify/assets/template.html');
   const generatorVersions = [...rendererTemplate.matchAll(/<meta\s+name="generator"\s+content="archify\s+([^"]+)"\s*\/?>/g)]
     .map((match) => match[1]);
   if (generatorVersions.length !== 1 || generatorVersions[0] !== version) {
-    fail(`archify/assets/template.html generator must be archify ${version}; found ${generatorVersions.join(', ') || '(missing)'}.`);
+    fail(`skills/archify/assets/template.html generator must be archify ${version}; found ${generatorVersions.join(', ') || '(missing)'}.`);
   }
 
   const english = read('README.md');

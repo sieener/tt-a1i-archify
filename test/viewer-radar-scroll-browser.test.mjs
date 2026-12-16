@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
@@ -15,7 +15,7 @@ test('Radar follows page scrolling and navigates long diagrams vertically', {
 }, async (t) => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-radar-scroll-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'archify/examples/cache-miss-request.sequence.json')));
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'skills/archify/examples/cache-miss-request.sequence.json')));
   data.meta.viewBox = [1600, 6400];
   data.segments = [];
   data.activations = [];
@@ -24,7 +24,7 @@ test('Radar follows page scrolling and navigates long diagrams vertically', {
   }));
   const input = path.join(scratch, 'sequence.json'), output = path.join(scratch, 'sequence.html');
   fs.writeFileSync(input, JSON.stringify(data));
-  execFileSync(process.execPath, [path.join(root, 'archify/bin/archify.mjs'), 'render', 'sequence', input, output]);
+  execFileSync(process.execPath, [path.join(root, 'skills/archify/bin/archify.mjs'), 'render', 'sequence', input, output]);
   const browser = new ChromeVisualBrowser(chrome);
   t.after(() => browser.close());
   const session = await browser.sessionPromise;

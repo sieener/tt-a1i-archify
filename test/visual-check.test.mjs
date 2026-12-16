@@ -22,11 +22,11 @@ import {
   browserCheckSidecarPaths,
   sidecarPaths,
   summarizeBrowserEvidence,
-} from '../archify/bin/visual-check.mjs';
-import { sameLocation } from '../archify/renderers/shared/path-semantics.mjs';
+} from '../skills/archify/bin/visual-check.mjs';
+import { sameLocation } from '../skills/archify/renderers/shared/path-semantics.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-visual-check-'));
 const png = Buffer.from('89504e470d0a1a0a', 'hex');
 
@@ -1891,7 +1891,7 @@ for (const operation of ['run', 'persist-failure']) {
   }, (t) => {
     const input = artifact(`artifact-fifo-substitution-${operation}.html`);
     const outputs = sidecarPaths(input);
-    const visualCheckUrl = new URL('../archify/bin/visual-check.mjs', import.meta.url).href;
+    const visualCheckUrl = new URL('../skills/archify/bin/visual-check.mjs', import.meta.url).href;
     t.after(() => {
       try {
         if (fs.lstatSync(input).isFIFO()) fs.unlinkSync(input);
@@ -1960,7 +1960,7 @@ test('visual-check rejects a previous receipt changed to a FIFO before its conte
   const first = await runVisualCheck({ artifactPath: input, resolveChrome: () => null });
   assert.equal(first.exitCode, 2);
   const receiptBefore = fs.readFileSync(outputs.receipt);
-  const visualCheckUrl = new URL('../archify/bin/visual-check.mjs', import.meta.url).href;
+  const visualCheckUrl = new URL('../skills/archify/bin/visual-check.mjs', import.meta.url).href;
   t.after(() => {
     try {
       if (fs.lstatSync(outputs.receipt).isFIFO()) fs.unlinkSync(outputs.receipt);

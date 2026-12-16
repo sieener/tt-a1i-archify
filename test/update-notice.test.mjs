@@ -8,15 +8,15 @@ import test from 'node:test';
 import { parse } from 'parse5';
 import { fileURLToPath } from 'node:url';
 
-import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../archify/scripts/check-update.mjs';
+import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../skills/archify/scripts/check-update.mjs';
 import {
   injectUpdateNotice,
   parseSuppliedUpdateNotice,
   resolveUpdateNotice,
   updateNoticeFromResult,
-} from '../archify/bin/update-notice.mjs';
+} from '../skills/archify/bin/update-notice.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const example = path.join(skillRoot, 'examples', 'checkout-ledger.architecture.json');
 const installed = '2.15.0';

@@ -8,10 +8,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { collectAmbiguousCorridors, polylineSegments, rectsOverlap, segmentIntersectsRect, segmentRectClearance } from '../archify/renderers/shared/geometry.mjs';
+import { collectAmbiguousCorridors, polylineSegments, rectsOverlap, segmentIntersectsRect, segmentRectClearance } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const renderer = path.join(skillRoot, 'renderers', 'erd', 'render-erd.mjs');
 const checker = path.join(skillRoot, 'scripts', 'check-render-output.mjs');
 const examplePath = path.join(skillRoot, 'examples', 'orders.erd.json');

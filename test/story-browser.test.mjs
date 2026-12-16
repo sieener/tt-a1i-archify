@@ -6,10 +6,10 @@ import path from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import vm from 'node:vm';
-import {ChromeVisualBrowser,findChrome} from '../archify/bin/visual-check.mjs';
+import {ChromeVisualBrowser,findChrome} from '../skills/archify/bin/visual-check.mjs';
 import {audioIsComplete,decodeDiagnostics,ffmpegVersion,isFfmpeg80} from './ffmpeg-diagnostics.mjs';
 
-const skill=fileURLToPath(new URL('../archify/',import.meta.url)),chrome=process.env.ARCHIFY_CHROME?findChrome():null;
+const skill=fileURLToPath(new URL('../skills/archify/',import.meta.url)),chrome=process.env.ARCHIFY_CHROME?findChrome():null;
 // FFmpeg 8.0.x logs one spurious EOF flush line (upstream issue 20954); decodeDiagnostics only drops a trailing occurrence on 8.0, and a repeat or any other decoder line still fails.
 const ffmpegBin=process.env.ARCHIFY_FFMPEG||'';
 let ffmpegProbe;

@@ -8,8 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const diagnostics = new URL('../archify/renderers/shared/diagnostics.mjs', import.meta.url).href;
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const diagnostics = new URL('../skills/archify/renderers/shared/diagnostics.mjs', import.meta.url).href;
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 // A pipe holds 8KB on macOS and 64KB on Linux before it blocks. The large case
 // stays far above both so the receipt cannot leave the renderer in one write.

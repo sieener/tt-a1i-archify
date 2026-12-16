@@ -5,11 +5,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { connectionLabelBoxAt, createArchitectureRouter, createRouter } from '../archify/renderers/architecture/routing.mjs';
-import { placeCrossedLeaf } from '../archify/renderers/architecture/crossed-leaf-placement.mjs';
-import { labelPoint, segmentRectClearance } from '../archify/renderers/shared/geometry.mjs';
+import { connectionLabelBoxAt, createArchitectureRouter, createRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { placeCrossedLeaf } from '../skills/archify/renderers/architecture/crossed-leaf-placement.mjs';
+import { labelPoint, segmentRectClearance } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 function box(id, x, y, width = 230, height = 80) {
   return [id, { id, x, y, width, height, cx: x + width / 2, cy: y + height / 2 }];

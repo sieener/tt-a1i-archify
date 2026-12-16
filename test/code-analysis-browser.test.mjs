@@ -6,19 +6,19 @@ import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
-import { startAnalysisView } from '../archify/modules/code-analysis/bin/serve.mjs';
-import { factsSnapshotId } from '../archify/modules/code-analysis/lib/snapshot.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
+import { startAnalysisView } from '../skills/archify/modules/code-analysis/bin/serve.mjs';
+import { factsSnapshotId } from '../skills/archify/modules/code-analysis/lib/snapshot.mjs';
 import { assertOfflineArtifact } from './helpers/offline-fonts.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 
 test('Code Analysis highlights exact duplicate characters and retains both locations through source navigation', {
   skip: chrome ? false : 'Set ARCHIFY_CHROME to run Code Analysis browser coverage.',
 }, async t => {
-  const { buildGraph } = await import('../archify/modules/code-analysis/lib/analysis.mjs');
-  const { buildOverlay } = await import('../archify/modules/code-analysis/overlay/inject.mjs');
+  const { buildGraph } = await import('../skills/archify/modules/code-analysis/lib/analysis.mjs');
+  const { buildOverlay } = await import('../skills/archify/modules/code-analysis/overlay/inject.mjs');
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-c6-browser-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
   // A UI contract fixture: detector correctness belongs to the real-engine
@@ -72,7 +72,7 @@ test('Code Analysis highlights exact duplicate characters and retains both locat
     components: [{ id: 'app', type: 'backend', label: 'App', pos: [40, 40], size: [180, 64] }], connections: [] };
   const irPath = path.join(scratch, 'input.json'), basePath = path.join(scratch, 'base.html');
   fs.writeFileSync(irPath, JSON.stringify(ir));
-  execFileSync(process.execPath, [fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url)),
+  execFileSync(process.execPath, [fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url)),
     'render', 'architecture', irPath, basePath], { encoding: 'utf8' });
   const overlaid = buildOverlay({ ir, graph, html: fs.readFileSync(basePath, 'utf8'), map: { app: graph.modules.map(mod => mod.id) },
     facts, findings: diagnostics, findingsDocument, sourceRoot: scratch, run: { rules: findingsDocument.rules } });
@@ -205,8 +205,8 @@ test('Code Analysis highlights exact duplicate characters and retains both locat
 test('Code Analysis marks an empty or incomplete duplicate scan instead of showing a checked all-clear', {
   skip: chrome ? false : 'Set ARCHIFY_CHROME to run Code Analysis browser coverage.',
 }, async t => {
-  const { buildGraph } = await import('../archify/modules/code-analysis/lib/analysis.mjs');
-  const { buildOverlay } = await import('../archify/modules/code-analysis/overlay/inject.mjs');
+  const { buildGraph } = await import('../skills/archify/modules/code-analysis/lib/analysis.mjs');
+  const { buildOverlay } = await import('../skills/archify/modules/code-analysis/overlay/inject.mjs');
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-c6-coverage-browser-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
   const repository = { revision: null, baseRevision: null, sourceKind: 'working-tree', root: '.',
@@ -220,7 +220,7 @@ test('Code Analysis marks an empty or incomplete duplicate scan instead of showi
     components: [{ id: 'app', type: 'backend', label: 'App', pos: [40, 40], size: [180, 64] }], connections: [] };
   const irPath = path.join(scratch, 'input.json'), basePath = path.join(scratch, 'base.html');
   fs.writeFileSync(irPath, JSON.stringify(ir));
-  execFileSync(process.execPath, [fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url)),
+  execFileSync(process.execPath, [fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url)),
     'render', 'architecture', irPath, basePath], { encoding: 'utf8' });
   const rules = ['complexity/function', 'redundancy/duplicate-block'];
   const page = (name, coverage) => {
@@ -383,7 +383,7 @@ test('Code Analysis refuses changed IR and preserves captured source in the curr
     return output;
   };
   await t.test('the offline diagnosis entry is gated, keyboard accessible, localized and absent from exports', async () => {
-    const workflow = JSON.parse(fs.readFileSync(new URL('../archify/examples/agent-tool-call.workflow.json', import.meta.url), 'utf8'));
+    const workflow = JSON.parse(fs.readFileSync(new URL('../skills/archify/examples/agent-tool-call.workflow.json', import.meta.url), 'utf8'));
     workflow.meta.repository = repository;
     workflow.nodes[0].sources = [{ path: 'a.mjs' }];
     const unpinned = {
@@ -620,7 +620,7 @@ test('Code Analysis refuses changed IR and preserves captured source in the curr
 test('Code Analysis Atlas draws the analyzed tree, focuses a module and hands a finding back to the Classic view', {
   skip: chrome ? false : 'Set ARCHIFY_CHROME to run Code Analysis browser coverage.',
 }, async t => {
-  const fixture = fileURLToPath(new URL('../archify/modules/code-analysis/test/fixtures/py-tasks', import.meta.url));
+  const fixture = fileURLToPath(new URL('../skills/archify/modules/code-analysis/test/fixtures/py-tasks', import.meta.url));
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-atlas-browser-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
   const root = path.join(scratch, 'repo');
@@ -959,8 +959,8 @@ test('Code Analysis Atlas draws the analyzed tree, focuses a module and hands a 
 test('Code Analysis Atlas keeps complexity spike lengths when a focused module is constrained', {
   skip: chrome ? false : 'Set ARCHIFY_CHROME to run Code Analysis browser coverage.',
 }, async t => {
-  const { buildGraph } = await import('../archify/modules/code-analysis/lib/analysis.mjs');
-  const { buildOverlay } = await import('../archify/modules/code-analysis/overlay/inject.mjs');
+  const { buildGraph } = await import('../skills/archify/modules/code-analysis/lib/analysis.mjs');
+  const { buildOverlay } = await import('../skills/archify/modules/code-analysis/overlay/inject.mjs');
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-atlas-spike-scale-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
   const modulePath = 'extremely_long_module_name_for_constrained_labels';

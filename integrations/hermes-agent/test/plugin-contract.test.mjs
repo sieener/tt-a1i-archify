@@ -18,7 +18,7 @@ function read(relativePath) {
 test('Hermes adapter lives only under integrations/hermes-agent', () => {
   assert.equal(fs.existsSync(path.join(integrationRoot, 'plugin.yaml')), true);
   assert.equal(fs.existsSync(path.join(integrationRoot, '__init__.py')), true);
-  assert.equal(fs.existsSync(path.join(repoRoot, 'archify', 'SKILL.md')), true);
+  assert.equal(fs.existsSync(path.join(repoRoot, 'skills', 'archify', 'SKILL.md')), true);
   assert.equal(fs.existsSync(path.join(integrationRoot, 'skills')), false);
 });
 
@@ -61,7 +61,7 @@ for mode in ('architecture', 'workflow', 'sequence', 'data-flow', 'lifecycle',
     assert re.search(r'\\b' + re.escape(mode) + r'\\b', description, re.IGNORECASE), mode
 `], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.equal(path.resolve(result.stdout.trim()), path.join(repoRoot, 'archify', 'SKILL.md'));
+  assert.equal(path.resolve(result.stdout.trim()), path.join(repoRoot, 'skills', 'archify', 'SKILL.md'));
 });
 
 test('docs stay community opt-in, cover Windows, and refuse a Python rewrite', () => {
@@ -88,7 +88,7 @@ test('README install tables mention Hermes without adding a switcher agent', () 
   assert.match(japanese, /\| \*\*Hermes Agent\*\* \|/);
   assert.match(english, /integrations\/hermes-agent\/README\.md/);
   assert.match(english, /hermes skills install skills-sh\/tt-a1i\/archify\/archify -y/);
-  const skill = fs.readFileSync(path.join(repoRoot, 'archify', 'SKILL.md'), 'utf8');
+  const skill = fs.readFileSync(path.join(repoRoot, 'skills', 'archify', 'SKILL.md'), 'utf8');
   assert.match(skill, /^name: archify$/m);
   assert.doesNotMatch(start, /data-agent="hermes"/);
 });

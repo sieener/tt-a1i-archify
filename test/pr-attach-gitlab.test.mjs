@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { attachPrPack } from '../archify/pr/attach.mjs';
-import { PACK_START, PACK_END, sha256 } from '../archify/pr/markdown.mjs';
+import { attachPrPack } from '../skills/archify/pr/attach.mjs';
+import { PACK_START, PACK_END, sha256 } from '../skills/archify/pr/markdown.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
 const HOST = 'gitlab.example.com';

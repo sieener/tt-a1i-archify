@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const cli=path.join(root,'archify/bin/archify.mjs');
+const cli=path.join(root,'skills/archify/bin/archify.mjs');
 function fixture(t){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archify-namespace-failure-'));
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

@@ -7,7 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {verifyFiles,sha256} from '../benchmarks/diagram-quality/benchmark.mjs';
 import {compareFromFiles} from '../benchmarks/diagram-quality/comparison.mjs';
-import {ChromeVisualBrowser} from '../archify/bin/visual-check.mjs';
+import {ChromeVisualBrowser} from '../skills/archify/bin/visual-check.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const write=(file,value)=>fs.writeFileSync(file,JSON.stringify(value,null,2));
 
@@ -23,7 +23,7 @@ test('offline native render → independent observation → paired report and nu
   // Hand-authored fixture regression: no model generation or performance measurement.
   if(arm==='candidate')source.nodes[0].label='Wrong';
   write(sourceFile,source);
-  const render=spawnSync(process.execPath,[path.join(root,'archify/bin/archify.mjs'),'render','workflow',sourceFile,artifact],{cwd:dir,encoding:'utf8',timeout:30000});
+  const render=spawnSync(process.execPath,[path.join(root,'skills/archify/bin/archify.mjs'),'render','workflow',sourceFile,artifact],{cwd:dir,encoding:'utf8',timeout:30000});
   assert.equal(render.status,0,render.stdout+render.stderr);
   const artifactHash=sha256(fs.readFileSync(artifact)),sourceHash=sha256(fs.readFileSync(sourceFile));
   const run={runId:arm+'-offline',taskId:'workflow-01',arm,model:'none-offline-fixture',repeat:1,status:'completed',startedAt:'2026-10-23T00:00:00Z',completedAt:'2026-10-23T00:00:01Z',environment:{measurementMode:'offline-render'},sourceEvidence:'Hand-authored offline harness fixture; no model calls',candidates:[{artifactHash,sourceHash,submittedAt:'2026-10-23T00:00:01Z'}]};

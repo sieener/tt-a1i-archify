@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { scanHtml } from '../archify/explainer/check.mjs';
-import { unpackPageBundle } from '../archify/explainer/page-bundle.mjs';
+import { scanHtml } from '../skills/archify/explainer/check.mjs';
+import { unpackPageBundle } from '../skills/archify/explainer/page-bundle.mjs';
 
 // #1426: a repository file cited several times is embedded once in the page, and every
 // citation is still verified against the bytes it names.
-const cli = path.resolve('archify/bin/archify.mjs');
+const cli = path.resolve('skills/archify/bin/archify.mjs');
 const run = args => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, ARCHIFY_UPDATE_CHECK_DISABLED: '1' } });
 const payloadPattern = /(<script type="application\/json" id="archify-explainer-prepared">)([\s\S]*?)(<\/script>)/;
 const rawPayload = file => JSON.parse(scanHtml(fs.readFileSync(file, 'utf8')).scripts.find(s => s.attrs.id === 'archify-explainer-prepared').text);

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
 import { failedDiagnostic, showcase } from './helpers/showcase-validation.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -2461,7 +2461,7 @@ test('compileWorkflow applies the shared cross-collection contracts the renderer
     const input = path.join(directory, 'input.json');
     fs.writeFileSync(input, JSON.stringify(document));
     const rendered = spawnSync(process.execPath, [
-      fileURLToPath(new URL('../archify/renderers/workflow/render-workflow.mjs', import.meta.url)),
+      fileURLToPath(new URL('../skills/archify/renderers/workflow/render-workflow.mjs', import.meta.url)),
       input, path.join(directory, 'output.html'),
     ], {
       encoding: 'utf8',
@@ -2723,7 +2723,7 @@ test('rejected layout CLI receipt preserves failure diagnostics and writes no HT
   document.meta.output = 'must-not-write.html';
   const original = JSON.stringify(document);
   fs.writeFileSync(input, original);
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   for (const flags of [['--layout-json'], ['--layout-json', '--json']]) {
     const result = spawnSync(process.execPath, [cli, 'validate', 'workflow', input, ...flags], {
       encoding: 'utf8', cwd: directory,
@@ -2839,7 +2839,7 @@ test('rejected layout receipt belongs to the selected best route-order attempt',
   const input = path.join(directory, 'workflow.json');
   const inputBytes = JSON.stringify(document);
   fs.writeFileSync(input, inputBytes);
-  const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
   const failures = [[], ['--layout-json']].map((flags) => {
     const validation = spawnSync(process.execPath, [
       cli, 'validate', 'workflow', input, '--quality', 'showcase', '--json', ...flags,

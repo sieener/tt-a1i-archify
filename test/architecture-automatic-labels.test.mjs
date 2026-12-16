@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { collectLabelRouteClearance, rectsOverlap, labelPoint } from '../archify/renderers/shared/geometry.mjs';
+import { collectLabelRouteClearance, rectsOverlap, labelPoint } from '../skills/archify/renderers/shared/geometry.mjs';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(root, 'bin/archify.mjs');
 function inspect(t, diagram, extra = []) {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-auto-labels-'));

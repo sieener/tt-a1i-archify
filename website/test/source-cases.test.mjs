@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
-import { ChromeVisualBrowser, findChrome } from '../../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../../skills/archify/bin/visual-check.mjs';
 import { sourceCases, githubPermalink } from '../src/data/source-cases.mjs';
 import { canonicalUrl } from '../src/data/site-urls.mjs';
 import { validateSourceCases } from '../scripts/publish-seo.mjs';

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { resolvePackageArchive } from '../scripts/package-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const repoRoot = path.resolve(skillRoot, '..');
 const cursorCommand = 'npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent cursor --global --copy --yes';
 

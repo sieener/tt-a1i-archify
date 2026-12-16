@@ -253,5 +253,5 @@ require('node:module').syncBuiltinESMExports();
     .filter(file => file.endsWith('.test.mjs')).sort().map(file => path.join('test', file));
   assert.deepEqual(invocation.args.filter(arg => !arg.startsWith('--')), expected);
   for (const file of expected) assert.ok(fs.existsSync(path.join(invocation.cwd, file)), file);
-  assert.equal(fs.existsSync(path.join(repoRoot, 'archify/test')), false);
+  assert.equal(fs.existsSync(path.join(repoRoot, 'skills/archify/test')), false);
 });

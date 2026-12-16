@@ -6,7 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const skill = new URL('../archify/', import.meta.url);
+const skill = new URL('../skills/archify/', import.meta.url);
 const examples = {
   architecture: 'web-app.architecture.json',
   class: 'payments.class.json',

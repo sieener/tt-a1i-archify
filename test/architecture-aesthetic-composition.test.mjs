@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { placeAutomaticLabels } from '../archify/renderers/shared/automatic-labels.mjs';
+import { placeAutomaticLabels } from '../skills/archify/renderers/shared/automatic-labels.mjs';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/architecture/render-architecture.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/architecture/render-architecture.mjs', import.meta.url));
 
 function layoutReport(t, spec) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-aesthetic-'));

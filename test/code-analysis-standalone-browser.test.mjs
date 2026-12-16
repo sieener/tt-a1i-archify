@@ -6,9 +6,9 @@ import { spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../skills/archify/bin/visual-check.mjs';
 const chrome=process.env.ARCHIFY_CHROME?findChrome():null;
-const cli=fileURLToPath(new URL('../archify/bin/archify.mjs',import.meta.url));
+const cli=fileURLToPath(new URL('../skills/archify/bin/archify.mjs',import.meta.url));
 
 test('standalone workbench keeps Atlas alongside evidence, both locales/themes and narrow task access',{skip:chrome?false:'Set ARCHIFY_CHROME for standalone browser acceptance.'},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archify-standalone-browser-'));

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ChromeVisualBrowser, findChrome } from '../../archify/bin/visual-check.mjs';
+import { ChromeVisualBrowser, findChrome } from '../../skills/archify/bin/visual-check.mjs';
 
 // Independent DOM observation: source/native pass receipts are never read here.
 // Unsupported geometry remains unknown rather than borrowing the source's claims.

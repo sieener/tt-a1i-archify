@@ -5,12 +5,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { minimumNodeTextWidth } from '../archify/renderers/shared/text-fit.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { minimumNodeTextWidth } from '../skills/archify/renderers/shared/text-fit.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 
 // Sequence message notes wrap inside one gap between neighbouring lifelines and
 // keep every character (#676).
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const LONG_NOTE = 'this note explains the whole retry and backoff policy in a lot of detail so it is very long';
 const URL_NOTE = 'see https://api.example.com/v2/users/profile/settings/notifications/email-preferences';

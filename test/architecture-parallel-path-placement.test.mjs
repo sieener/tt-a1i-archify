@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { automaticComponentPositions } from '../archify/renderers/architecture/automatic-placement.mjs';
-import { layOutParallelPaths } from '../archify/renderers/architecture/parallel-path-placement.mjs';
-import { createArchitectureRouter } from '../archify/renderers/architecture/routing.mjs';
-import { properSegmentIntersection, rectsOverlap } from '../archify/renderers/shared/geometry.mjs';
+import { automaticComponentPositions } from '../skills/archify/renderers/architecture/automatic-placement.mjs';
+import { layOutParallelPaths } from '../skills/archify/renderers/architecture/parallel-path-placement.mjs';
+import { createArchitectureRouter } from '../skills/archify/renderers/architecture/routing.mjs';
+import { properSegmentIntersection, rectsOverlap } from '../skills/archify/renderers/shared/geometry.mjs';
 
 const parallelBranches = [
   ['reader', 'service'], ['reader', 'updates'], ['service', 'worker'], ['service', 'scheduler'],

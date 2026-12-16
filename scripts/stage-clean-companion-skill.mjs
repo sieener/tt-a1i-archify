@@ -4,16 +4,16 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { containedBy } from '../archify/renderers/shared/path-semantics.mjs';
-import { validatePortablePathSet } from '../archify/renderers/shared/portable-path.mjs';
+import { containedBy } from '../skills/archify/renderers/shared/path-semantics.mjs';
+import { validatePortablePathSet } from '../skills/archify/renderers/shared/portable-path.mjs';
 
 const scriptRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPANION_PREFIX = 'archify-pr/';
+const COMPANION_PREFIX = 'skills/archify-pr/';
 const REQUIRED_FILES = Object.freeze([
-  'archify-pr/SKILL.md',
-  'archify-pr/LICENSE',
-  'archify-pr/bin/archify-pr.mjs',
-  'archify-pr/references/pr-workflow.md',
+  'skills/archify-pr/SKILL.md',
+  'skills/archify-pr/LICENSE',
+  'skills/archify-pr/bin/archify-pr.mjs',
+  'skills/archify-pr/references/pr-workflow.md',
 ]);
 
 
@@ -32,7 +32,7 @@ function gitFailureDetail(result) {
 }
 
 function trackedEntries(repoRoot) {
-  const result = spawnSync('git', ['ls-files', '--stage', '-z', '--', 'archify-pr'], {
+  const result = spawnSync('git', ['ls-files', '--stage', '-z', '--', 'skills/archify-pr'], {
     cwd: repoRoot,
     encoding: 'buffer',
   });

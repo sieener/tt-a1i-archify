@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
 import { parse } from 'parse5';
-import { renderExplainer } from '../archify/explainer/render.mjs';
-import { parseExplainer } from '../archify/explainer/parse.mjs';
-import { computeExplainerRevision } from '../archify/explainer/revision.mjs';
-import { unpackPageBundle } from '../archify/explainer/page-bundle.mjs';
-import { scanHtml } from '../archify/explainer/check.mjs';
+import { renderExplainer } from '../skills/archify/explainer/render.mjs';
+import { parseExplainer } from '../skills/archify/explainer/parse.mjs';
+import { computeExplainerRevision } from '../skills/archify/explainer/revision.mjs';
+import { unpackPageBundle } from '../skills/archify/explainer/page-bundle.mjs';
+import { scanHtml } from '../skills/archify/explainer/check.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const all = (node, test) => [ ...(test(node) ? [node] : []), ...(node.childNodes || []).flatMap(child=>all(child,test)) ];

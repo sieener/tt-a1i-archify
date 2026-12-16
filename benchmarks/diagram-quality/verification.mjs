@@ -58,7 +58,7 @@ export async function probeEditability({ source, format, type, chromePath }) {
     const artifact = path.join(temp, 'edited.html'), input = path.join(temp, 'source.json');
     copy.meta = { ...copy.meta, output: 'edited.html' };
     fs.writeFileSync(input, JSON.stringify(copy));
-    const render = spawnSync(process.execPath, [path.join(root, 'archify/bin/archify.mjs'), 'render', type || data.diagram_type, input, artifact], { cwd: temp, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 });
+    const render = spawnSync(process.execPath, [path.join(root, 'skills/archify/bin/archify.mjs'), 'render', type || data.diagram_type, input, artifact], { cwd: temp, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 });
     if (render.status !== 0 || !fs.existsSync(artifact)) return { status: 'verified', passed: false, method: 'archify-reload-rename-render', unknownReasons: ['Edited source did not render'] };
     const observation = await observeArtifact({ artifactPath: artifact, graph: edited, chromePath });
     const preserved = evaluateSemantics({ nodes: edited.nodes.map(({ id, label }) => ({ id, label })), edges: edited.edges.map(({ from, to, label }) => ({ from, to, label })) }, edited, observation);

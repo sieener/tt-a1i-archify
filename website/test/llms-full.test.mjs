@@ -15,8 +15,8 @@ const read = relative => fs.readFileSync(path.join(repoRoot, relative), 'utf8');
 const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 test('llms-full.txt derives release identity from package metadata and covers capabilities, boundaries, and disambiguation', () => {
-  const release = JSON.parse(read('archify/skill-release.json'));
-  const packageJson = JSON.parse(read('archify/package.json'));
+  const release = JSON.parse(read('skills/archify/skill-release.json'));
+  const packageJson = JSON.parse(read('skills/archify/package.json'));
   assert.equal(packageJson.version, release.version, 'release metadata must agree on one version');
   const template = fs.readFileSync(templatePath, 'utf8');
   assert.match(template, /^> Version: \[\[ARCHIFY_VERSION\]\]$/m);

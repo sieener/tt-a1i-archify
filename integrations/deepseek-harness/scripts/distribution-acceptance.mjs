@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { containedBy, sameEntry } from '../../../archify/renderers/shared/path-semantics.mjs';
+import { containedBy, sameEntry } from '../../../skills/archify/renderers/shared/path-semantics.mjs';
 import { spawnCli, spawnCliSync } from './resolve-cli.mjs';
 import { runWithTransientNetworkRetry } from './transient-retry.mjs';
 import { adapterCommit, manifest, release, releaseSnapshot } from './release-source.mjs';
@@ -525,7 +525,7 @@ pass('package-smoke', {
 // A new bundle must not be mistaken for the effective Skill when an older
 // personal/project copy has precedence. Use a real historical Skill body,
 // only in disposable roots, and restart the host for each observation.
-const oldSkillSource = run('git', ['show', '7158026e852f3aa6578c741e673b46d7878c92c1:archify/SKILL.md'], { cwd: repoRoot });
+const oldSkillSource = run('git', ['show', '7158026e852f3aa6578c741e673b46d7878c92c1:skills/archify/SKILL.md'], { cwd: repoRoot });
 requireStatus('shadowing-source', oldSkillSource);
 // The pinned CLI host loads the frontmatter-free, trimmed Markdown body.
 // Hash that expected historical body independently of the host probe; hashing
@@ -673,8 +673,8 @@ for (const PREVIOUS_RELEASE of PREVIOUS_RELEASES) {
 
 const zipBlob = run('git', ['hash-object', '--no-filters', archivePath], { cwd: repoRoot });
 requireStatus('zero-regression', zipBlob, { command: 'git hash-object <selected-zip>', archivePath });
-const pkgBlob = run('git', ['hash-object', 'archify/package.json'], { cwd: repoRoot });
-requireStatus('zero-regression', pkgBlob, { command: 'git hash-object archify/package.json', archivePath });
+const pkgBlob = run('git', ['hash-object', 'skills/archify/package.json'], { cwd: repoRoot });
+requireStatus('zero-regression', pkgBlob, { command: 'git hash-object skills/archify/package.json', archivePath });
 const skipFreshZipRebuild = process.platform === 'win32';
 let unzipContentsIdentical = 'not-asserted';
 let canonicalZipBytes = 'not-asserted';

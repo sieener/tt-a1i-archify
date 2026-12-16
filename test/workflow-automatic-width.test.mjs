@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
-import { intrinsicWorkflow } from '../archify/renderers/workflow/workflow-migration-geometry.mjs';
-import { migrateWorkflowDocument } from '../archify/migrations/workflow-v2.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
+import { intrinsicWorkflow } from '../skills/archify/renderers/workflow/workflow-migration-geometry.mjs';
+import { migrateWorkflowDocument } from '../skills/archify/migrations/workflow-v2.mjs';
 
 function lendingWorkflow() {
   return {

@@ -6,20 +6,20 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { captureAtomicOutput } from '../archify/renderers/shared/atomic-output.mjs';
-import { highlightSourceLines } from '../archify/story/code-highlight.mjs';
-import { fromStoryBriefToChoreography, normalizeChoreographySpec } from '../archify/story/choreography-plan.mjs';
-import { writeStoryOutput } from '../archify/story/output.mjs';
-import { compileStoryStillSvg, compileStorySvg, createCompiledStoryTheme } from '../archify/story/story-svg.mjs';
-import { buildStoryStageHtml } from '../archify/story/story-stage-html.mjs';
-import { BAKE_PRESETS, BAKE_THEMES, assertCamoSafeSvg, bakeSvg, extractCanonicalSvg, loadViewerStyles, resolveThemeVariables } from '../archify/story/svg-bake.mjs';
-import { readStoryView } from '../archify/story/tool.mjs';
+import { captureAtomicOutput } from '../skills/archify/renderers/shared/atomic-output.mjs';
+import { highlightSourceLines } from '../skills/archify/story/code-highlight.mjs';
+import { fromStoryBriefToChoreography, normalizeChoreographySpec } from '../skills/archify/story/choreography-plan.mjs';
+import { writeStoryOutput } from '../skills/archify/story/output.mjs';
+import { compileStoryStillSvg, compileStorySvg, createCompiledStoryTheme } from '../skills/archify/story/story-svg.mjs';
+import { buildStoryStageHtml } from '../skills/archify/story/story-stage-html.mjs';
+import { BAKE_PRESETS, BAKE_THEMES, assertCamoSafeSvg, bakeSvg, extractCanonicalSvg, loadViewerStyles, resolveThemeVariables } from '../skills/archify/story/svg-bake.mjs';
+import { readStoryView } from '../skills/archify/story/tool.mjs';
 import { git } from './helpers/repository-evidence-fixture.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 import { extractSvgs, parseXml } from './helpers/xml.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 
 function run(args, cwd = skillRoot, extraEnv = {}, nodeArgs = []) {

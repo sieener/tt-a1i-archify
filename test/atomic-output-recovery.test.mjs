@@ -13,10 +13,10 @@ import {
   publishRegularFileBinding,
   recoverRetiredPublication,
   releaseRegularFileBinding,
-} from '../archify/renderers/shared/atomic-output.mjs';
+} from '../skills/archify/renderers/shared/atomic-output.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const atomicOutput = path.join(skillRoot, 'renderers/shared/atomic-output.mjs');
 const recoveryCli = path.join(skillRoot, 'bin/recover-output.mjs');
 

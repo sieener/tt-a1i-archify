@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parse } from 'yaml';
-import { JSCPD_VERSION } from '../archify/modules/code-analysis/lib/duplicates.mjs';
+import { JSCPD_VERSION } from '../skills/archify/modules/code-analysis/lib/duplicates.mjs';
 import { classifyPaths } from '../scripts/ci-scope.mjs';
 
 const manifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -21,9 +21,9 @@ test('default and compatibility share the real public CLI core while full discov
 test('changes to the CLI or its smoke run across Node versions while independent edits run their own suites', () => {
   for (const name of ['website/src/pages/index.astro', 'docs/start.html', 'test/notifier.test.mjs', 'README.md']) {
     assert.equal(classifyPaths([name]).compatibility, false, name);
-    assert.equal(classifyPaths([name, 'archify/bin/archify.mjs']).compatibility, true, name);
+    assert.equal(classifyPaths([name, 'skills/archify/bin/archify.mjs']).compatibility, true, name);
   }
-  for (const name of ['test/core-smoke.test.mjs', 'test/helpers/cli.mjs', 'archify/explainer/reader.js', 'package.json']) {
+  for (const name of ['test/core-smoke.test.mjs', 'test/helpers/cli.mjs', 'skills/archify/explainer/reader.js', 'package.json']) {
     assert.equal(classifyPaths([name]).compatibility, true, name);
   }
   const lanes = ci.jobs.test.steps.filter(step => step.uses || step.name !== 'Require successful scope checks');
@@ -69,7 +69,7 @@ test('all maintained Node check names remain and publication uses exhaustive ver
   const moduleSuite = full.steps.find(step => step.name === 'Code Analysis module suite');
   assert.equal(moduleSuite.if, 'matrix.module-shard');
   assert.equal(moduleSuite.run, 'node --test --test-shard=${{ matrix.module-shard }}/2 test/*.test.mjs');
-  assert.equal(moduleSuite['working-directory'], 'archify/modules/code-analysis');
+  assert.equal(moduleSuite['working-directory'], 'skills/archify/modules/code-analysis');
   const python = full.steps.find(step => step.run === 'pnpm run check:python');
   assert.equal(python.if, 'matrix.module-shard == 1');
   assert.equal(python['working-directory'], moduleSuite['working-directory']);

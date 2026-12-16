@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 function inspect(t, spec, expectedStatus = 0) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-canvas-repair-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));

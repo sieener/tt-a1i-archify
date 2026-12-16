@@ -74,7 +74,7 @@ test('companion staging rejects a symlinked source directory', (t) => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-companion-test-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
   const repoRoot = path.join(scratch, 'repo');
-  const companion = path.join(repoRoot, 'archify-pr');
+  const companion = path.join(repoRoot, 'skills', 'archify-pr');
   fs.mkdirSync(repoRoot);
   fs.cpSync(path.join(repo, 'archify-pr'), companion, { recursive: true });
   execFileSync('git', ['init', '--quiet'], { cwd: repoRoot });

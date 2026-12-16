@@ -7,14 +7,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { prepareDiagramBrandMarks } from '../archify/renderers/shared/brand-marks.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
-import { withIsolatedDiagnosticRecording } from '../archify/renderers/shared/diagnostics.mjs';
-import { compileWorkflow, placeGroupCaptions } from '../archify/renderers/workflow/workflow-compiler.mjs';
+import { prepareDiagramBrandMarks } from '../skills/archify/renderers/shared/brand-marks.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
+import { withIsolatedDiagnosticRecording } from '../skills/archify/renderers/shared/diagnostics.mjs';
+import { compileWorkflow, placeGroupCaptions } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
 import { failedDiagnostic, renderedArrowheadMasks, showcase } from './helpers/showcase-validation.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-workflow-compiler-'));
 
@@ -551,7 +551,7 @@ test('fixed-v1 compiler preserves the exact 700x400 compatibility geometry', () 
 });
 
 test('readable-v2 separates approval branches in the checked-in workflow example', () => {
-  const workflow = readJson(path.join(__dirname, '..', 'archify', 'examples', 'agent-tool-call.workflow.json'));
+  const workflow = readJson(path.join(__dirname, '..', 'skills', 'archify', 'examples', 'agent-tool-call.workflow.json'));
   const result = compileSuccessfully(workflow);
 
   assert.equal(result.receipt.contract, 'readable-v2');

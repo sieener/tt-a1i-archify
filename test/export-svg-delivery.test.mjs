@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { findChrome } from '../archify/bin/visual-check.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
 
-const helper = path.resolve('archify/bin/export-svg.mjs');
+const helper = path.resolve('skills/archify/bin/export-svg.mjs');
 const input = path.resolve('examples/drilldown-platform.html');
 const run = (args, env = process.env) => spawnSync(process.execPath, [helper, ...args], { encoding: 'utf8', env });
 

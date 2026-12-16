@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { applyTemplate } from '../archify/renderers/shared/utils.mjs';
-import { findChrome } from '../archify/bin/visual-check.mjs';
+import { applyTemplate } from '../skills/archify/renderers/shared/utils.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
 import { desktopBrowser, desktopPointerCheck } from './helpers/desktop-browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,7 +16,7 @@ test('native copy links preserve a host page and opaque reader state without cha
 }, async (t) => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-reading-address-'));
   t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
-  const template = fs.readFileSync(path.join(root, 'archify/assets/template.html'), 'utf8');
+  const template = fs.readFileSync(path.join(root, 'skills/archify/assets/template.html'), 'utf8');
   const html = applyTemplate(template, {
     title: 'Reading address', subtitle: 'Native state stays opaque to the host.', cards: '',
     svg: `<svg viewBox="0 0 600 360" role="img" aria-label="Directed graph">

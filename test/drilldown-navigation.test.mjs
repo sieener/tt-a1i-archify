@@ -5,18 +5,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { architecture as validateArchitecture } from '../archify/renderers/shared/generated-validators.mjs';
-import { svgRootAttrs as legacySvgRootAttrs } from '../archify/renderers/shared/cli.mjs';
+import { architecture as validateArchitecture } from '../skills/archify/renderers/shared/generated-validators.mjs';
+import { svgRootAttrs as legacySvgRootAttrs } from '../skills/archify/renderers/shared/cli.mjs';
 import {
   isSiblingHtmlHref,
   normalizeDrilldowns,
   resolveNodeDrilldowns,
   focusNodeAttrs,
   svgRootAttrs,
-} from '../archify/renderers/shared/svg-semantics.mjs';
+} from '../skills/archify/renderers/shared/svg-semantics.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const overviewPath = path.join(skillRoot, 'examples/drilldown-overview.architecture.json');
 const platformPath = path.join(skillRoot, 'examples/drilldown-platform.architecture.json');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-drilldown-'));

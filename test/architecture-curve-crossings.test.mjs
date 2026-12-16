@@ -5,11 +5,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { roundedRoutePaths } from '../archify/renderers/architecture/architecture-composition.mjs';
-import { analyzeSvgPath } from '../archify/renderers/shared/svg-path-analysis.mjs';
-import { prepareCrossingPath, visibleCrossings, drawnPathRectClearance, drawnPathViolatesClearance } from '../archify/renderers/shared/route-crossings.mjs';
+import { roundedRoutePaths } from '../skills/archify/renderers/architecture/architecture-composition.mjs';
+import { analyzeSvgPath } from '../skills/archify/renderers/shared/svg-path-analysis.mjs';
+import { prepareCrossingPath, visibleCrossings, drawnPathRectClearance, drawnPathViolatesClearance } from '../skills/archify/renderers/shared/route-crossings.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 const spec = name => fileURLToPath(new URL(`fixtures/architecture-route-regressions/${name}.json`, import.meta.url));
 const path = d => prepareCrossingPath(analyzeSvgPath(d).subpaths[0].commands);
 const run = (args, overrides = {}) => spawnSync(process.execPath, [cli, ...args], {

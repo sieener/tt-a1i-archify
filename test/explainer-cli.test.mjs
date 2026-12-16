@@ -5,12 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { prepareExplainer, writePreparedBundle } from '../archify/explainer/prepare.mjs';
-import { scanHtml } from '../archify/explainer/check.mjs';
-import { compileExplainerDiagram, inlineDiagramDiagnostic } from '../archify/explainer/diagrams.mjs';
-import { unpackPageBundle } from '../archify/explainer/page-bundle.mjs';
-import { applyRepairChanges } from '../archify/renderers/shared/reference-repair.mjs';
-const cli = path.resolve('archify/bin/archify.mjs');
+import { prepareExplainer, writePreparedBundle } from '../skills/archify/explainer/prepare.mjs';
+import { scanHtml } from '../skills/archify/explainer/check.mjs';
+import { compileExplainerDiagram, inlineDiagramDiagnostic } from '../skills/archify/explainer/diagrams.mjs';
+import { unpackPageBundle } from '../skills/archify/explainer/page-bundle.mjs';
+import { applyRepairChanges } from '../skills/archify/renderers/shared/reference-repair.mjs';
+const cli = path.resolve('skills/archify/bin/archify.mjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a8XcAAAAASUVORK5CYII=', 'base64');
 function run(args,env={}) { return spawnSync(process.execPath,[cli,...args],{encoding:'utf8',maxBuffer:64*1024*1024,env:{...process.env,ARCHIFY_UPDATE_CHECK_DISABLED:'1',...env}}); }
@@ -249,7 +249,7 @@ test('inline diagram repairs rebase the subject, bundle, and prose to the author
   const classType = (id, fields) => ({ id, label: id, kind: 'class', ...fields });
   const erEntity = (id, fields) => ({ id, label: id, ...fields });
   const erLink = (from, to, fields) => ({ from, to, fromCardinality: 'many', toCardinality: 'one', ...fields });
-  const example = name => JSON.parse(fs.readFileSync(new URL(`../archify/examples/${name}.json`, import.meta.url)));
+  const example = name => JSON.parse(fs.readFileSync(new URL(`../skills/archify/examples/${name}.json`, import.meta.url)));
   const dataflow = example('product-analytics.dataflow');
   const lifecycle = example('deployment-release.lifecycle');
   const detail = 'Quarterly cross-regional compliance reconciliation and settlement orchestration service'.repeat(2);
@@ -625,7 +625,7 @@ test('inline and external Workflow card repairs target the authored source and k
   const blockPointer = '/panels/0/blocks/1';
   for (const external of [false, true]) {
     const field = external ? 'label' : 'sublabel';
-    const spec = JSON.parse(fs.readFileSync(new URL('../archify/examples/agent-tool-call.workflow.json', import.meta.url)));
+    const spec = JSON.parse(fs.readFileSync(new URL('../skills/archify/examples/agent-tool-call.workflow.json', import.meta.url)));
     const node = spec.nodes[1];
     const title = external ? node.id : node.label;
     node[field] = detail;

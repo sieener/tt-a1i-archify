@@ -13,11 +13,11 @@ import {
   malformedTextDiagnostics,
   validateEngineeringProfile,
   validateShowcaseSourceText,
-} from '../archify/renderers/shared/engineering-profiles.mjs';
-import { loadDiagram } from '../archify/renderers/shared/cli.mjs';
+} from '../skills/archify/renderers/shared/engineering-profiles.mjs';
+import { loadDiagram } from '../skills/archify/renderers/shared/cli.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(__dirname, '..', 'archify');
+const skillRoot = path.resolve(__dirname, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const examplePath = path.join(skillRoot, 'examples', 'production-deployment.architecture.json');
 const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));

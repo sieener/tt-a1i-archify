@@ -16,7 +16,7 @@ const noticeComparisonRoot = path.resolve(
 );
 const defaultPackageRoot = process.env.RUNNER_TEMP
   ? path.join(process.env.RUNNER_TEMP, 'archify-package', 'archify')
-  : path.join(repoRoot, 'archify');
+  : path.join(repoRoot, 'skills', 'archify');
 const skillRoot = path.resolve(process.argv[2] || defaultPackageRoot);
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 const updateChecker = path.join(skillRoot, 'scripts', 'check-update.mjs');

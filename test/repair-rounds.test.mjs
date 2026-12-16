@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { repairFromDiagnostics } from '../benchmarks/repair-rounds/repairs.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const repoRoot = path.resolve(skillRoot, '..');
 const benchmark = path.join(repoRoot, 'benchmarks/repair-rounds/benchmark.mjs');
 const manifest = path.join(repoRoot, 'benchmarks/repair-rounds/manifest.json');

@@ -7,9 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { normalizeBrandSourceUrl } from '../archify/renderers/shared/brand-marks.mjs';
+import { normalizeBrandSourceUrl } from '../skills/archify/renderers/shared/brand-marks.mjs';
 
-const skillRoot = fileURLToPath(new URL('../archify/', import.meta.url));
+const skillRoot = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const icon = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const digest = createHash('sha256').update(icon).digest('hex');

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { compileDataflow } from '../archify/renderers/dataflow/dataflow-compiler.mjs';
-import { hasPinnedFlowGeometry } from '../archify/renderers/dataflow/joint-label-routing.mjs';
-import { renderDiagramHtml } from '../archify/renderers/shared/cli.mjs';
-import { recordDiagnostic, withIsolatedDiagnosticRecording } from '../archify/renderers/shared/diagnostics.mjs';
-import { labelPoint, segmentRectClearanceWithin } from '../archify/renderers/shared/geometry.mjs';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { compileDataflow } from '../skills/archify/renderers/dataflow/dataflow-compiler.mjs';
+import { hasPinnedFlowGeometry } from '../skills/archify/renderers/dataflow/joint-label-routing.mjs';
+import { renderDiagramHtml } from '../skills/archify/renderers/shared/cli.mjs';
+import { recordDiagnostic, withIsolatedDiagnosticRecording } from '../skills/archify/renderers/shared/diagnostics.mjs';
+import { labelPoint, segmentRectClearanceWithin } from '../skills/archify/renderers/shared/geometry.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 import { renderedArrowheadMasks } from './helpers/showcase-validation.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 
 test('explicit zero-valued geometry and empty waypoints pin a Dataflow route', () => {
   const flow = { from: 'a', to: 'b', route: 'auto' };
@@ -1080,7 +1080,7 @@ test('rowless rejected-grid recovery needs a complete Showcase check and keeps i
   const { result, receipt } = inspect(t, dataflow, { quality: 'showcase', withLayout: true });
   assert.equal(result.status, 0, JSON.stringify(receipt));
   assert.deepEqual(receipt.composition.issues, []);
-  const template = fs.readFileSync(new URL('../archify/assets/template.html', import.meta.url), 'utf8');
+  const template = fs.readFileSync(new URL('../skills/archify/assets/template.html', import.meta.url), 'utf8');
   let checked;
   const svg = compileDataflow({
     ...options,

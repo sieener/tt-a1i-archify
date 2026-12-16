@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkRenderOutputHtml } from '../archify/scripts/check-render-output.mjs';
+import { checkRenderOutputHtml } from '../skills/archify/scripts/check-render-output.mjs';
 import { applyExactFix, applyVerifiedRepair, diagramCheck } from './helpers/scene-repairs.mjs';
 import { failedDiagnostic, showcase as cliShowcase, validateWithCli } from './helpers/showcase-validation.mjs';
 
-const renderer = fileURLToPath(new URL('../archify/renderers/erd/render-erd.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/erd/render-erd.mjs', import.meta.url));
 
 function showcase(t, type) {
   let attempt = 0;

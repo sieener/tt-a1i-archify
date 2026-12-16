@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 
-const skillRoot = fileURLToPath(new URL('../archify/', import.meta.url));
+const skillRoot = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(skillRoot, 'bin/archify.mjs');
 const examples = [
   ['architecture', 'web-app.architecture.json', 'components'],

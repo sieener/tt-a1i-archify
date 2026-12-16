@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { findChrome } from '../archify/bin/visual-check.mjs';
-import { buildPrPack } from '../archify/pr/build.mjs';
-import { exportSvgArtifacts } from '../archify/renderers/shared/svg-export.mjs';
+import { findChrome } from '../skills/archify/bin/visual-check.mjs';
+import { buildPrPack } from '../skills/archify/pr/build.mjs';
+import { exportSvgArtifacts } from '../skills/archify/renderers/shared/svg-export.mjs';
 import { desktopBrowser } from './helpers/desktop-browser.mjs';
 import { git } from './helpers/repository-evidence-fixture.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'archify');
+const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'archify');
 const chrome = process.env.ARCHIFY_CHROME ? findChrome() : null;
 
 function changeSequence() {

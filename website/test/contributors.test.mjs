@@ -57,8 +57,8 @@ test('release eras split the current major by minor release and collapse older m
 });
 
 test('a PR is classified by its authored files, not generated proofs or its tests', () => {
-  assert.equal(pullRequestDomain(['archify/renderers/sequence/layout.mjs', 'test/sequence.test.mjs', 'test/geometry.test.mjs']), 'renderers');
-  assert.equal(pullRequestDomain(['archify/modules/code-analysis/src/a.mjs', 'docs/gallery/artifacts/a.html', 'docs/gallery/artifacts/b.html', 'archify.zip']), 'analysis');
+  assert.equal(pullRequestDomain(['skills/archify/renderers/sequence/layout.mjs', 'test/sequence.test.mjs', 'test/geometry.test.mjs']), 'renderers');
+  assert.equal(pullRequestDomain(['skills/archify/modules/code-analysis/src/a.mjs', 'docs/gallery/artifacts/a.html', 'docs/gallery/artifacts/b.html', 'archify.zip']), 'analysis');
   assert.equal(pullRequestDomain(['test/cli.test.mjs']), 'quality');
   assert.equal(pullRequestDomain([]), 'cli');
 });

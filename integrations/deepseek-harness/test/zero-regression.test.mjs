@@ -22,7 +22,7 @@ test('the repository still has exactly one checked-in Archify SKILL.md and no ge
     const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] || '';
     return /^name:\s*(?:archify|'archify'|"archify")\s*$/m.test(frontmatter);
   });
-  assert.deepEqual(productSkills, ['archify/SKILL.md']);
+  assert.deepEqual(productSkills, ['skills/archify/SKILL.md']);
   assert.equal(fs.existsSync(path.join(repoRoot, 'integrations/deepseek-harness/skills')), false);
   const trackedSkills = git(['ls-files', 'integrations/deepseek-harness/skills']);
   assert.equal(trackedSkills, '');
@@ -38,7 +38,7 @@ test('Archify core does not import, detect, or branch on DeepSeek Harness', () =
     'scripts/package-smoke.mjs',
   ];
   const protectedFiles = git(['ls-files', '--', ...protectedPaths]).split('\n').filter(Boolean);
-  assert.ok(protectedFiles.includes('archify/SKILL.md'), 'zero-coupling scan must include the shipped Skill');
+  assert.ok(protectedFiles.includes('skills/archify/SKILL.md'), 'zero-coupling scan must include the shipped Skill');
   const grep = spawnSync('git', [
     'grep',
     '-n',

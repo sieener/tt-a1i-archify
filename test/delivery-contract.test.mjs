@@ -5,9 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skill = readFileSync(path.join(here, '..', 'archify', 'SKILL.md'), 'utf8');
-const delivery = readFileSync(path.join(here, '..', 'archify', 'references', 'delivery-contract.md'), 'utf8');
-const schemaReadme = readFileSync(path.join(here, '..', 'archify', 'schemas', 'README.md'), 'utf8');
+const skill = readFileSync(path.join(here, '..', 'skills', 'archify', 'SKILL.md'), 'utf8');
+const delivery = readFileSync(path.join(here, '..', 'skills', 'archify', 'references', 'delivery-contract.md'), 'utf8');
+const schemaReadme = readFileSync(path.join(here, '..', 'skills', 'archify', 'schemas', 'README.md'), 'utf8');
 
 test('delivery contract separates portable authored outputs from native CLI outputs', () => {
   assert.match(delivery, /Authored `meta\.output` is a portable POSIX-relative path/i);

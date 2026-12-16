@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const skillRoot = path.resolve(__dirname, '..', '..', 'archify');
+export const skillRoot = path.resolve(__dirname, '..', '..', 'skills', 'archify');
 export const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-cli-'));
 export const cli = path.join(skillRoot, 'bin/archify.mjs');
 

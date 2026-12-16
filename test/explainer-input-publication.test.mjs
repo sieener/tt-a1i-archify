@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
 const data = '[{"name":"North","value":60},{"name":"South","value":40}]\n';
 function fixture(t, dependency, invalid = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-input-publication-'));
@@ -64,7 +64,7 @@ test('finalize preserves an external native diagram at its receipt path', t => {
   const draft=JSON.parse(fs.readFileSync(path.join(f.dir,'draft.json'),'utf8'));
   draft.panels[0].blocks=[{id:'native',type:'diagram',diagramType:'tree',source:'page.finalize.json'}];
   fs.writeFileSync(path.join(f.dir,'draft.json'),JSON.stringify(draft));
-  const spec=fs.readFileSync(new URL('../archify/examples/payment-platform.tree.json',import.meta.url));
+  const spec=fs.readFileSync(new URL('../skills/archify/examples/payment-platform.tree.json',import.meta.url));
   fs.writeFileSync(path.join(f.dir,'page.finalize.json'),spec);
   const r=f.run('finalize');
   assert.notEqual(r.status,0);

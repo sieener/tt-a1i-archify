@@ -6,9 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { compileWorkflow } from '../archify/renderers/workflow/workflow-compiler.mjs';
+import { compileWorkflow } from '../skills/archify/renderers/workflow/workflow-compiler.mjs';
 
-const skillRoot = fileURLToPath(new URL('../archify/', import.meta.url));
+const skillRoot = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 
 function verticalWorkflow({ direction = 'down', edge = {}, schemaVersion = 2 } = {}) {

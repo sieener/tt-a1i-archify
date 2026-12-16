@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compactFinalizeReceipt } from '../archify/bin/finalize.mjs';
+import { compactFinalizeReceipt } from '../skills/archify/bin/finalize.mjs';
 
-const root = fileURLToPath(new URL('../archify/', import.meta.url));
+const root = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 const cli = path.join(root, 'bin/archify.mjs');
 const checker = path.join(root, 'scripts/check-render-output.mjs');
 

@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compileTree } from '../archify/renderers/tree/render-tree.mjs';
-import { compileTimeline } from '../archify/renderers/timeline/render-timeline.mjs';
-import { renderSequence } from '../archify/renderers/sequence/render-sequence.mjs';
+import { compileTree } from '../skills/archify/renderers/tree/render-tree.mjs';
+import { compileTimeline } from '../skills/archify/renderers/timeline/render-timeline.mjs';
+import { renderSequence } from '../skills/archify/renderers/sequence/render-sequence.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
 const oversized = `e${'\u0301'.repeat(36)}`;
@@ -89,7 +89,7 @@ test('Class hard-wraps whole graphemes and segments an 8,192-character member on
       attributes: [{ name: memberClusters.join('') }, { name: longToken }] }],
     relationships: [],
   }));
-  const renderer = new URL('../archify/renderers/class/render-class.mjs', import.meta.url);
+  const renderer = new URL('../skills/archify/renderers/class/render-class.mjs', import.meta.url);
   const run = spawnSync(process.execPath, ['--input-type=module', '-e', `
     let longSegmentCalls = 0;
     const segment = Intl.Segmenter.prototype.segment;

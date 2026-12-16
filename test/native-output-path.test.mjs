@@ -7,7 +7,7 @@ import {
   resolveNativeOutputDirectory,
   resolveOutputPath,
   validateNativeOutputPath,
-} from '../archify/renderers/shared/output-path.mjs';
+} from '../skills/archify/renderers/shared/output-path.mjs';
 
 function nativeFailure(value, options) {
   assert.throws(

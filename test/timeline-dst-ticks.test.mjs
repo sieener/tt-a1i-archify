@@ -5,12 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { compileTimeline } from '../archify/renderers/timeline/render-timeline.mjs';
-import { registerLocale, withScopedLocale } from '../archify/renderers/shared/i18n.mjs';
+import { compileTimeline } from '../skills/archify/renderers/timeline/render-timeline.mjs';
+import { registerLocale, withScopedLocale } from '../skills/archify/renderers/shared/i18n.mjs';
 import { createScratchDirectory } from './helpers/scratch-directory.mjs';
 
-const cli = fileURLToPath(new URL('../archify/bin/archify.mjs', import.meta.url));
-const renderer = fileURLToPath(new URL('../archify/renderers/timeline/render-timeline.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/archify/bin/archify.mjs', import.meta.url));
+const renderer = fileURLToPath(new URL('../skills/archify/renderers/timeline/render-timeline.mjs', import.meta.url));
 const hour = 60 * 60 * 1000;
 
 function cardMarkup(svg, id) {
@@ -301,7 +301,7 @@ test('timeline: a 500-year fixed-width header overflow fails before the offset s
   const document = fixture('America/New_York', '1500-01-01T00:00:00Z', '2000-01-01T00:00:00Z');
   document.meta.locale = 'zh-TW';
   document.meta.translations = { 'timeline.axis': '事件發生與服務恢復時間'.repeat(4) };
-  const template = fs.readFileSync(new URL('../archify/assets/template.html', import.meta.url), 'utf8');
+  const template = fs.readFileSync(new URL('../skills/archify/assets/template.html', import.meta.url), 'utf8');
   withScopedLocale(document.meta.locale, () => {
     registerLocale(document.meta.locale, document.meta.translations);
     const dateFormat = Intl.DateTimeFormat.prototype;

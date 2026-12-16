@@ -7,7 +7,7 @@ import path from 'node:path';
 import { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-export const skillRoot = fileURLToPath(new URL('../../archify/', import.meta.url));
+export const skillRoot = fileURLToPath(new URL('../../skills/archify/', import.meta.url));
 export const cli = path.join(skillRoot, 'bin/archify.mjs');
 export const ES_TRANSLATIONS = JSON.parse(fs.readFileSync(path.join(skillRoot, 'locales/es.json'), 'utf8'));
 

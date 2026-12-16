@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { SaxesParser } from 'saxes';
 import { parse } from 'parse5';
-import { compileExplainerDiagram, inlineDiagramDiagnostic, prepareExplainerDiagrams, validateExplainerDiagramTarget } from '../archify/explainer/diagrams.mjs';
-import { parseExplainer } from '../archify/explainer/parse.mjs';
-import { renderExplainer } from '../archify/explainer/render.mjs';
-import { unpackPageBundle } from '../archify/explainer/page-bundle.mjs';
-import { withAsyncDiagnosticSuppression, withIsolatedDiagnosticRecording } from '../archify/renderers/shared/diagnostics.mjs';
+import { compileExplainerDiagram, inlineDiagramDiagnostic, prepareExplainerDiagrams, validateExplainerDiagramTarget } from '../skills/archify/explainer/diagrams.mjs';
+import { parseExplainer } from '../skills/archify/explainer/parse.mjs';
+import { renderExplainer } from '../skills/archify/explainer/render.mjs';
+import { unpackPageBundle } from '../skills/archify/explainer/page-bundle.mjs';
+import { withAsyncDiagnosticSuppression, withIsolatedDiagnosticRecording } from '../skills/archify/renderers/shared/diagnostics.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -277,7 +277,7 @@ test('explainer diagrams: all other native modes preserve their JSON source byte
       class: 'payments.class.json', waterfall: 'checkout-request.waterfall.json' };
     const blocks = [];
     for (const [type, file] of Object.entries(fixtures)) {
-      fs.copyFileSync(path.join(root, 'archify/examples', file), path.join(directory, file));
+      fs.copyFileSync(path.join(root, 'skills/archify/examples', file), path.join(directory, file));
       blocks.push({ id: type, type: 'diagram', diagramType: type, source: file });
     }
     const { diagrams, dependencies } = await prepareExplainerDiagrams(documentOf(blocks), { baseDir: directory });
@@ -544,7 +544,7 @@ test('native canvas repairs for Dataflow, Workflow and Tree target the owning Ex
   const baseDir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-canvas-ownership-'));
   t.after(() => fs.rmSync(baseDir, { recursive: true, force: true }));
   const options = { baseDir, sourcePath: path.join(baseDir, 'explainer.json'), quality: 'showcase' };
-  const workflow = JSON.parse(fs.readFileSync(path.join(root, 'archify/examples/agent-tool-call.workflow.json'), 'utf8'));
+  const workflow = JSON.parse(fs.readFileSync(path.join(root, 'skills/archify/examples/agent-tool-call.workflow.json'), 'utf8'));
   workflow.meta.viewBox = [800, 500];
   const dataflow = {
     schema_version: 1, diagram_type: 'dataflow', meta: { title: 'Record flow', output: 'flow.html', viewBox: [540, 400] },
@@ -876,7 +876,7 @@ test('inline Explainer rebases joint reference repairs and lossless label repair
     ['lifecycle', 'optional-card-backed-label', false],
   ]) {
     const fixture = type === 'lifecycle' ? 'deployment-release.lifecycle' : 'cache-miss-request.sequence';
-    const spec = JSON.parse(fs.readFileSync(new URL(`../archify/examples/${fixture}.json`, import.meta.url), 'utf8'));
+    const spec = JSON.parse(fs.readFileSync(new URL(`../skills/archify/examples/${fixture}.json`, import.meta.url), 'utf8'));
     if (target) {
       for (const message of spec.messages) {
         for (const field of ['from', 'to']) if (message[field] === target) message[field] = typo;

@@ -5,11 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { startPreview } from '../archify/bin/preview.mjs';
-import { validateSchema } from '../archify/renderers/shared/validator.mjs';
+import { startPreview } from '../skills/archify/bin/preview.mjs';
+import { validateSchema } from '../skills/archify/renderers/shared/validator.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skillRoot = path.resolve(here, '..', 'archify');
+const skillRoot = path.resolve(here, '..', 'skills', 'archify');
 const cli = path.join(skillRoot, 'bin', 'archify.mjs');
 
 // One table for the whole file: every diagram type names its node array

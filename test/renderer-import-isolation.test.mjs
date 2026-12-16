@@ -6,9 +6,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const compilerUrl = new URL('../archify/renderers/workflow/workflow-compiler.mjs', import.meta.url).href;
-const sequenceUrl = new URL('../archify/renderers/sequence/render-sequence.mjs', import.meta.url).href;
-const skillRoot = fileURLToPath(new URL('../archify/', import.meta.url));
+const compilerUrl = new URL('../skills/archify/renderers/workflow/workflow-compiler.mjs', import.meta.url).href;
+const sequenceUrl = new URL('../skills/archify/renderers/sequence/render-sequence.mjs', import.meta.url).href;
+const skillRoot = fileURLToPath(new URL('../skills/archify/', import.meta.url));
 
 function workspace(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'archify-import-isolation-'));
