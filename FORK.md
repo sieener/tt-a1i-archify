@@ -39,7 +39,7 @@ Antigravity. Licensed Apache-2.0 as upstream; files below were modified (Apache-
 8. **Docs.** This file; fork note and support table at the top of `README_EN.md` (mode and update-check paragraphs
    edited); a line in `NOTICE`.
 
-9. **Installer security check.** The ai-dotfiles installer blocks a plugin holding an invisible character
+9. **Installer security check.** agent-setup's scan flags a plugin holding an invisible character
    (zero-width, bidirectional, U+2060–2064, BOM). `skills/archify/modules/code-analysis/vendor/deps.cjs` had 16 inside
    string literals (an HTML-entity table); each is written as its `\uXXXX` escape, the same string. Re-run after
    regenerating the vendor bundle. `package.json` `files` leaves out `skills/archify/modules/code-analysis/test/`,

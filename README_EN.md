@@ -7,7 +7,7 @@
 > | Hooks | none shipped | none shipped | none shipped | none shipped |
 > | MCP servers | none shipped | none shipped | none shipped | none shipped |
 >
-> The skills need Node 18 or later and no `node_modules`. The ai-dotfiles installer links skills only, so nothing puts `bin/` on PATH in any CLI.
+> The skills need Node 18 or later and no `node_modules`. [agent-setup](https://github.com/jasonsie/agent-setup) links skills only, so nothing puts `bin/` on PATH in any CLI.
 
 <p align="center">
   <picture>
